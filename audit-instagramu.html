@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profil, který prodává · Audit Instagramu | SKAMI Design</title>
+<meta name="description" content="Audit Instagramu pro handmade tvůrkyně. Projdu tvé bio, vizuál a nabídku a pošlu ti 3–5 priorit, na co se zaměřit. Písemně, do 5 dnů, za 490 Kč.">
+<meta property="og:title" content="Profil, který prodává · Audit Instagramu">
+<meta property="og:description" content="Projdu tvé bio, vizuál a nabídku a pošlu ti 3–5 priorit, na co se zaměřit. Za 490 Kč.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.skami.cz/audit-instagramu.html">
+<meta property="og:image" content="https://www.skami.cz/audit-instagramu-og.png">
+<link rel="canonical" href="https://www.skami.cz/audit-instagramu.html">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#16211a; --panel:#1f2c24; --panel2:#2b362e; --line:#3d4b41;
+  --fg:#f4f8f5; --muted:#b4c2b8; --mint:#9fd4b0; --mint-l:#d5f0de; --mauve:#c0a0a5; --pink:#e1b6c8; --cream:#f7f3ed;
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3","Source Sans Pro","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+html{overflow-x:clip}
+[hidden]{display:none!important}
+img{max-width:100%;display:block}
+body{background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden}
+a{color:var(--mint)}
+.wrap{max-width:68rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));position:relative}
+.narrow{max-width:46rem}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.8rem,9vw,5.2rem);color:var(--mint-l);font-weight:700}
+h1 em,h2 em{color:var(--pink);font-style:italic}
+h2{font-size:clamp(1.8rem,5vw,2.7rem);color:var(--mint-l)}
+h3{font-size:1.35rem;color:var(--mint-l)}
+p{margin:0;max-width:62ch}
+.label{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+.lead{font-size:1.25rem}
+.muted{color:var(--muted)}
+.small{font-size:.92rem;color:var(--muted)}
+section{padding:4.5rem 0;position:relative;overflow:hidden}
+.sec-head{display:flex;flex-direction:column;gap:.8rem;margin-bottom:2.25rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:var(--mint);color:var(--bg);border:0;border-radius:999px;padding:.85rem 1.7rem;font:700 1.02rem var(--body);min-height:50px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--mint-l)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);color:var(--fg);border-radius:999px;padding:.8rem 1.5rem;min-height:50px;text-decoration:none;font-weight:600}
+.ghost:hover{border-color:var(--mint)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+.circle{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.25rem;padding-bottom:1.25rem}
+.top .logo{font-size:.85rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);text-decoration:none}
+.top a.back{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.top a.back:hover{color:var(--mint)}
+
+/* hero */
+.hero{padding:2rem 0 4rem;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero-text{display:flex;flex-direction:column;gap:1.4rem;position:relative;z-index:1}
+.hero-sub{font-size:.95rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+.hero-visual{position:relative;min-height:30rem;display:flex;justify-content:center}
+.hero-visual img{position:relative;z-index:1;width:min(100%,25rem);height:auto}
+.hv1{width:22rem;height:22rem;background:var(--mint);right:-4rem;top:-1rem}
+.hv2{width:14rem;height:14rem;background:var(--pink);left:0;bottom:-2rem}
+.facts{display:flex;gap:1.75rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.25rem}
+.facts b{display:block;color:var(--mint-l);font-family:var(--display);font-size:1.5rem;font-weight:600}
+.facts span{font-size:.9rem;color:var(--muted)}
+
+/* mistakes */
+.light{background:var(--cream);color:#1f2c24}
+.light h2,.light h3{color:#16211a}
+.light h2 em{color:#a36e87}
+.light .label{color:#a36e87}
+.light .muted{color:#5d6a61}
+.mistakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.mist{background:#fff;border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;gap:.6rem}
+.mist .n{font-family:var(--display);font-style:italic;font-weight:700;font-size:2.4rem;color:#a36e87;line-height:1}
+
+/* check */
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.chk{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;gap:.9rem}
+.ex{border-radius:14px;padding:.8rem 1rem;font-size:.97rem;line-height:1.45}
+.ex small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.25rem}
+.ex.no{background:var(--panel2);color:var(--muted)}
+.ex.yes{background:var(--mint-l);color:#16211a;font-weight:600}
+.ex.yes small{color:#2f6444}
+.grids{display:flex;gap:1rem}
+.grids div{flex:1}
+.g9{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:.35rem}
+.g9 i{aspect-ratio:1;border-radius:5px;display:block}
+
+/* gets */
+.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.get{border-top:2px solid var(--mint);padding-top:1rem;display:flex;flex-direction:column;gap:.4rem}
+
+/* packages */
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+.pkg{background:#fff;color:#1f2c24;border:1.5px solid #e4ddd5;border-radius:24px;padding:1.8rem 1.6rem;display:flex;flex-direction:column;gap:1rem;position:relative}
+.pkg h3{color:#16211a}
+.pkg .muted{color:#5d6a61}
+.pkg.rec{background:#16211a;color:var(--fg);border-color:#16211a}
+.pkg.rec h3{color:var(--mint-l)}
+.pkg.rec .muted{color:var(--muted)}
+.pkg .tag{position:absolute;top:-.85rem;left:1.6rem;background:#a36e87;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px}
+.price{font-family:var(--display);font-size:2.6rem;font-weight:700;line-height:1;color:#a36e87}
+.pkg.rec .price{color:var(--mint)}
+.price s{font-family:var(--body);font-size:1rem;font-weight:400;color:#8a948d;margin-left:.4rem}
+.pkg.rec .price s{color:var(--muted)}
+.pkg ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.pkg .btn{width:100%}
+.pkg .btn{background:#16211a;color:var(--mint-l)}
+.pkg .btn:hover{background:#2b362e}
+.pkg.rec .btn{background:var(--mint);color:#16211a}
+.pkg.rec .btn:hover{background:var(--mint-l)}
+.note{margin-top:1.5rem;background:var(--panel2);border-radius:16px;padding:1rem 1.25rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;counter-reset:s}
+.step{display:flex;flex-direction:column;gap:.4rem}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-style:italic;font-weight:700;font-size:2.2rem;color:var(--pink);line-height:1}
+
+/* about */
+.about{display:grid;grid-template-columns:16rem 1fr;gap:2.5rem;align-items:center}
+.about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:1rem 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:1.08rem;min-height:32px;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mint);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:.6rem;color:var(--muted)}
+
+/* form */
+.form-box{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:2.25rem;display:flex;flex-direction:column;gap:1.5rem}
+form{display:flex;flex-direction:column;gap:1rem}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label.f{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.95rem}
+input[type=text],input[type=email],textarea{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.8rem .95rem;min-height:50px;width:100%}
+input:focus,textarea:focus{border-color:var(--mint);outline:none}
+textarea{min-height:7rem;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem}
+legend{font-weight:600;font-size:.95rem;margin-bottom:.45rem}
+.opt{display:flex;gap:.8rem;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:.8rem 1rem;cursor:pointer;min-height:54px}
+.opt:has(input:checked){border-color:var(--mint);background:var(--panel2)}
+.opt input{accent-color:var(--mint);width:1.15rem;height:1.15rem;flex:none}
+.opt span{flex:1}
+.opt b{color:var(--mint);white-space:nowrap}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;color:var(--muted)}
+.consent input{accent-color:var(--mint);margin-top:.3rem}
+.thanks{background:var(--mint-l);color:#16211a;border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;gap:.5rem}
+.thanks h3{color:#16211a}
+
+
+/* pain */
+.pain{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.pain ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.75rem}
+.pain li{background:var(--panel);border-left:3px solid var(--pink);border-radius:0 14px 14px 0;padding:.85rem 1.1rem}
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.ba>div{border-radius:24px;padding:1.8rem;display:flex;flex-direction:column;gap:.9rem}
+.ba .before{background:var(--panel);border:1px solid var(--line)}
+.ba .after{background:var(--mint-l);color:#16211a}
+.ba .after h3{color:#16211a}
+.ba .after .label{color:#2f6444}
+.ba ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.55rem}
+.ba .before li{color:var(--muted)}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.why div{display:flex;flex-direction:column;gap:.45rem}
+.why b{font-family:var(--display);font-size:1.25rem;color:#16211a;font-weight:600}
+/* fit */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.fit>div{border-radius:24px;padding:1.8rem;display:flex;flex-direction:column;gap:.8rem}
+.fit .yes{background:var(--panel2)}
+.fit .no{border:1.5px dashed var(--line)}
+.fit ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.fit .no li{color:var(--muted)}
+.closing{text-align:left;display:flex;flex-direction:column;gap:1.1rem;align-items:flex-start}
+@media(max-width:860px){.pain,.ba,.fit{grid-template-columns:1fr}.why{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.why{grid-template-columns:1fr}}
+
+/* trust */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.q{background:#fff;border-radius:24px;padding:1.9rem 1.7rem 1.7rem;display:flex;flex-direction:column;gap:1.1rem;margin:0;box-shadow:0 1px 2px rgba(22,33,26,.06)}
+.q .qmark{font-family:var(--display);font-style:italic;font-weight:700;font-size:3rem;line-height:1;color:#a36e87}
+.q blockquote{margin:0;font-size:1.02rem;line-height:1.55;color:#2b362e;flex:1}
+.q figcaption{display:flex;align-items:center;gap:.8rem}
+.q figcaption .av{width:2.6rem;height:2.6rem;flex:none;border-radius:50%;background:#dec4c8;color:#16211a;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:1.1rem}
+.q figcaption b{display:block;color:#16211a}
+.q figcaption span{font-size:.88rem;color:#5d6a61}
+.q.hl{background:#16211a}
+.q.hl .qmark{color:var(--pink)}
+.q.hl blockquote{color:var(--fg)}
+.q.hl figcaption .av{background:var(--mint);color:#16211a}
+.q.hl figcaption b{color:var(--mint-l)}
+.q.hl figcaption span{color:var(--muted)}
+.q.hl blockquote::before{color:var(--pink)}
+.work{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2.5rem}
+.work a{display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:var(--muted);font-size:.9rem}
+.work img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid var(--line);transition:transform .2s}
+.work a:hover img{transform:translateY(-3px)}
+.work a:hover{color:var(--mint)}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}.work{grid-template-columns:1fr 1fr}}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-size:.9rem;color:var(--muted)}
+footer .row{justify-content:space-between}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--mint)}
+
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{min-height:auto;margin-top:1rem}
+  .hero-visual img{width:min(80%,22rem)}
+  .hv1{width:16rem;height:16rem;right:-3rem}
+  .mistakes,.checks,.gets,.pkgs{grid-template-columns:1fr}
+  .pkgs{gap:2rem}
+  .steps{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr;text-align:left}
+  .about img{width:10rem}
+}
+@media(max-width:540px){
+  section{padding:3.25rem 0}
+  .f2{grid-template-columns:1fr}
+  .form-box{padding:1.4rem}
+  .steps{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="wrap top">
+  <a class="logo" href="https://www.skami.cz/">Skami Design</a>
+  <a class="back" href="https://www.skami.cz/">← Zpět na web</a>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="label">Audit Instagramu</span>
+      <h1>Profil, který <em>prodává</em></h1>
+      <span class="hero-sub">Pro handmade tvůrkyně, kterým chybí prodeje</span>
+      <p class="lead">Tvoříš obsah, sdílíš, snažíš se, a kupující pořád nepřicházejí? Projdu tvůj Instagram a napíšu ti, co přesně na profilu brzdí prodej a čím začít.</p>
+      <div class="row">
+        <a class="btn" href="#objednat">Chci audit</a>
+        <a class="ghost" href="#balicky">Zobrazit balíčky</a>
+      </div>
+      <div class="facts">
+        <div><b>490 Kč</b><span>základní audit</span></div>
+        <div><b>3–5 priorit</b><span>seřazených podle důležitosti</span></div>
+        <div><b>do 5 dnů</b><span>písemně v PDF</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="circle hv1" aria-hidden="true"></span>
+      <span class="circle hv2" aria-hidden="true"></span>
+      <img src="audit-instagramu-telefon.png" alt="Ukázka instagramového profilu v telefonu" width="880" height="1700">
+    </div>
+  </div>
+</header>
+
+<!-- PAIN -->
+<section>
+  <div class="wrap pain">
+    <div class="sec-head" style="margin:0">
+      <span class="label">Znáš to?</span>
+      <h2>Dáváš do toho tolik, a <em>pořád ticho</em></h2>
+      <p class="muted">Fotíš, píšeš popisky, točíš reels po večerech, když děti spí. A pak dvanáct lajků, pár srdíček od kamarádek a žádná objednávka.</p>
+      <p class="muted">Nejhorší není ta práce. Nejhorší je nevědět, <strong style="color:var(--fg)">co děláš špatně</strong>.</p>
+    </div>
+    <ul>
+      <li>Říkáš si, jestli nejsou chyba tvoje výrobky, i když lidé, co je mají, je milují.</li>
+      <li>Zkoušíš rady z internetu, ale každá říká něco jiného.</li>
+      <li>Koukáš na jiné tvůrkyně a nechápeš, proč u nich se prodává a u tebe ne.</li>
+      <li>Pomalu tě to přestává bavit a přemýšlíš, jestli to má cenu.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- MISTAKES -->
+<section class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Proč to tak je</span>
+      <h2>Tři chyby, kvůli kterým lidé <em>nekupují</em></h2>
+      <p class="muted">Většinou nejde o to, že bys tvořila málo. Jde o to, že profil člověku neřekne, co má udělat.</p>
+    </div>
+    <div class="mistakes">
+      <div class="mist"><span class="n">01</span><h3>Nejasné bio</h3><p class="muted">Z bia není poznat, co prodáváš a pro koho. Návštěvnice odejde dřív, než zjistí, že tvoje výrobky hledala.</p></div>
+      <div class="mist"><span class="n">02</span><h3>Profil bez tváře značky</h3><p class="muted">Každý příspěvek vypadá jinak, a tak si tě nikdo nezapamatuje, i když jsou tvoje výrobky nádherné.</p></div>
+      <div class="mist"><span class="n">03</span><h3>Chybí další krok</h3><p class="muted">Příspěvky končí bez výzvy. Člověk se mu líbí, ale neví, kde koupit nebo jak si o výrobek napsat.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I CHECK -->
+<section>
+  <span class="circle" style="width:18rem;height:18rem;background:var(--mauve);opacity:.12;right:-8rem;top:2rem" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Co ti projdu</span>
+      <h2>Bio, vizuál a <em>nabídka</em></h2>
+      <p class="muted">Tři věci, podle kterých se nová návštěvnice během pár vteřin rozhodne, jestli zůstane.</p>
+    </div>
+    <div class="checks">
+      <div class="chk">
+        <h3>Bio</h3>
+        <p class="muted">Je za 3 vteřiny jasné, co prodáváš, pro koho a jak koupit?</p>
+        <div class="ex no"><small>Vágní</small>„Tvořím s láskou a péčí.“</div>
+        <div class="ex yes"><small>Konkrétní</small>„Ručně malované hrnky pro pomalé ráno. Posílám po celé ČR.“</div>
+      </div>
+      <div class="chk">
+        <h3>Vizuál</h3>
+        <p class="muted">Působí posledních 9 příspěvků jako jedna značka, nebo jako nástěnka?</p>
+        <div class="grids">
+          <div><span class="small">Nahodile</span><div class="g9"><i style="background:#e85c46"></i><i style="background:#4682c8"></i><i style="background:#fad23c"></i><i style="background:#282828"></i><i style="background:#8cc85a"></i><i style="background:#e678b4"></i><i style="background:#7850a0"></i><i style="background:#faa03c"></i><i style="background:#5abec8"></i></div></div>
+          <div><span class="small">Jako značka</span><div class="g9"><i style="background:#16211a"></i><i style="background:#dec4c8"></i><i style="background:#9fd4b0"></i><i style="background:#eae4de"></i><i style="background:#a36e87"></i><i style="background:#16211a"></i><i style="background:#9fd4b0"></i><i style="background:#eae4de"></i><i style="background:#dec4c8"></i></div></div>
+        </div>
+      </div>
+      <div class="chk">
+        <h3>Nabídka</h3>
+        <p class="muted">Ví člověk, co si může koupit, kolik to stojí a kam má kliknout?</p>
+        <div class="ex no"><small>Vágní</small>„Pro více info pište do zpráv.“</div>
+        <div class="ex yes"><small>Konkrétní</small>„Hrnek ti pošlu do 3 dnů. Objednáš přes odkaz v biu.“</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Co se změní</span>
+      <h2>Místo hádání víš, <em>co dělat</em></h2>
+    </div>
+    <div class="ba">
+      <div class="before">
+        <span class="label" style="color:var(--muted)">Teď</span>
+        <h3>Zkoušíš všechno najednou</h3>
+        <ul>
+          <li>Nevíš, proč profil neprodává</li>
+          <li>Tápeš, čím začít, a tak měníš všechno, nebo nic</li>
+          <li>Tvoříš obsah naslepo a čekáš, jestli to vyjde</li>
+          <li>Pochybuješ o sobě i o svých výrobcích</li>
+        </ul>
+      </div>
+      <div class="after">
+        <span class="label">Po auditu</span>
+        <h3>Máš jasný plán na pár dní práce</h3>
+        <ul>
+          <li>Víš přesně, co ti brzdí prodej, černé na bílém</li>
+          <li>Máš 3–5 kroků seřazených podle toho, co pomůže nejvíc</li>
+          <li>Ještě ten den můžeš upravit bio a první věci</li>
+          <li>Ulevilo se ti: nejde o to, že bys nebyla dost dobrá</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section style="padding-top:1rem">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Co dostaneš</span>
+      <h2>Jasný plán, žádné <em>řeči</em></h2>
+    </div>
+    <div class="gets">
+      <div class="get"><h3>Písemný audit v PDF</h3><p class="muted">Projdu tvůj profil a sepíšu, co funguje a co ne. Můžeš se k němu kdykoliv vrátit.</p></div>
+      <div class="get"><h3>3–5 konkrétních priorit</h3><p class="muted">Seřazené podle toho, co ti udělá největší rozdíl. Víš přesně, čím začít.</p></div>
+      <div class="get"><h3>Do 5 dnů</h3><p class="muted">Audit ti pošlu do 5 dnů od platby, nebo dřív podle domluvy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Co říkají klientky</span>
+      <h2>Tvůrkyně, kterým už <em>svitlo</em></h2>
+    </div>
+    <div class="quotes">
+      <figure class="q hl">
+        <span class="qmark">“</span>
+        <blockquote>Miška mi udělala audit IG a nejen, že umí pochválit a vypíchnout, v čem jsem dobrá, ale umí i moc hezky dát zpětnou vazbu. To, co já bych přehlédla, ona najde.</blockquote>
+        <figcaption><span class="av">Z</span><span><b>Zuzka</b><span>Zuzuline_porcelán</span></span></figcaption>
+      </figure>
+      <figure class="q">
+        <span class="qmark">“</span>
+        <blockquote>Odborným okem mi zkoukla e-shop a logo a dala několik super tipů, jak vše ještě lépe doladit. Ochotně odpovídala na všechny moje dotazy. Dále mi poradila s vytvořením ještě poutavějšího bia na Instagramu.</blockquote>
+        <figcaption><span class="av">J</span><span><b>Johana</b><span>JoVi Chokers</span></span></figcaption>
+      </figure>
+      <figure class="q">
+        <span class="qmark">“</span>
+        <blockquote>Dokázala se naprosto přesně nacítit na to, co potřebuji, a výsledek ještě předčil má očekávání. Pokud hledáte někoho šikovného a spolehlivého, doporučuji všemi deseti.</blockquote>
+        <figcaption><span class="av">I</span><span><b>Ivana</b><span>Bellakvet</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- WHY + FIT -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Pro koho to je</span>
+      <h2>Sedí ti to, <em>pokud</em>…</h2>
+    </div>
+    <div class="fit">
+      <div class="yes">
+        <h3>Audit je pro tebe, když</h3>
+        <ul>
+          <li>prodáváš ruční výrobky nebo vlastní tvorbu a chceš prodávat přes Instagram,</li>
+          <li>už nějakou dobu přidáváš obsah, ale zákaznice nepřibývají,</li>
+          <li>chceš konkrétní rady pro svůj profil, ne obecné tipy,</li>
+          <li>jsi připravená udělat pár změn.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>Není pro tebe, když</h3>
+        <ul>
+          <li>hledáš někoho, kdo ti bude profil spravovat,</li>
+          <li>čekáš zázrak bez jediné úpravy,</li>
+          <li>chceš kompletní nový branding (na to je <a href="https://www.skami.cz/#sluzby">spolupráce 1:1</a>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Proč se to vyplatí</span>
+      <h2>Malá investice, <em>velká úleva</em></h2>
+    </div>
+    <div class="why">
+      <div><b>Ušetříš měsíce</b><span class="muted">Místo zkoušení naslepo víš za pár dní, kam dát energii.</span></div>
+      <div><b>Pohled zvenku</b><span class="muted">Na vlastní profil se nikdo nedokáže podívat očima zákaznice. Já ano.</span></div>
+      <div><b>Bez práce navíc</b><span class="muted">Nic nechystáš, nic nevyplňuješ. Stačí mi tvůj profil.</span></div>
+      <div><b>Cena pár výrobků</b><span class="muted">Často stačí jedna nová zákaznice, aby se ti audit vrátil.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="balicky" class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Balíčky</span>
+      <h2>Vyber si, jak <em>hluboko</em> chceš jít</h2>
+      <p class="muted">Základem je vždycky audit. Pokud si o něm chceš promluvit nebo rovnou postavit strategii, vyjde tě to v balíčku levněji.</p>
+    </div>
+    <div class="pkgs">
+      <div class="pkg">
+        <h3>Audit Instagramu</h3>
+        <div class="price">490 Kč</div>
+        <ul class="muted">
+          <li>Rozbor bia, vizuálu a nabídky</li>
+          <li>3–5 priorit, na co se zaměřit</li>
+          <li>Písemně v PDF do 5 dnů</li>
+        </ul>
+        <a class="btn" href="#objednat" data-pkg="audit">Chci audit</a>
+      </div>
+      <div class="pkg rec">
+        <span class="tag">Doporučuju</span>
+        <h3>Audit + konzultace</h3>
+        <div class="price">890 Kč<s>1 050 Kč</s></div>
+        <ul class="muted">
+          <li>Všechno ze základního auditu</li>
+          <li>45 minut online, kde audit spolu projdeme</li>
+          <li>Odpovím na tvoje otázky a ujasníme další kroky</li>
+        </ul>
+        <a class="btn" href="#objednat" data-pkg="konzultace">Chci audit s konzultací</a>
+      </div>
+      <div class="pkg">
+        <h3>Audit + strategie</h3>
+        <div class="price">2 190 Kč<s>2 480 Kč</s></div>
+        <ul class="muted">
+          <li>Všechno ze základního auditu</li>
+          <li>Strategie tvé značky: komu prodáváš, co a jak o tom mluvit</li>
+          <li>Směr, podle kterého upravíš profil i obsah</li>
+        </ul>
+        <a class="btn" href="#objednat" data-pkg="strategie">Chci audit se strategií</a>
+      </div>
+    </div>
+    <p class="note muted" style="background:#fff;color:#3a4a40">Když po auditu budeš chtít pokračovat (logo, vizuální směr, web nebo grafika), cenu auditu ti od další spolupráce odečtu.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">Jak to probíhá</span>
+      <h2>Čtyři kroky a máš <em>jasno</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Napíšeš mi</h3><p class="muted">Vyplníš formulář níže, nebo mi napíšeš do zpráv na Instagramu.</p></div>
+      <div class="step"><h3>Pošlu ti podklady k platbě</h3><p class="muted">Ozvu se ti a pošlu ti vše potřebné k zaplacení.</p></div>
+      <div class="step"><h3>Projdu tvůj profil</h3><p class="muted">Nemusíš nic chystat ani mi dávat přístup k účtu.</p></div>
+      <div class="step"><h3>Dostaneš audit</h3><p class="muted">Do 5 dnů ti přijde PDF s prioritami, nebo dřív podle domluvy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section style="padding-top:1rem">
+  <div class="wrap about">
+    <img src="miska.jpg" alt="Miška Skalková" loading="lazy">
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <span class="label">Kdo ti audit udělá</span>
+      <h2>Ahoj, jsem <em>Miška</em></h2>
+      <p class="muted">Pomáhám začínajícím tvůrkyním vybudovat značku, která prodává, ne jen hezky vypadá. Dělám strategii, vizuální identitu, weby a Instagram. Audity profilů dělám pravidelně, a tak rychle poznám, co tvému profilu brání v prodeji.</p>
+      <div class="row"><a class="ghost" href="https://www.instagram.com/skalkova.michaela/" target="_blank" rel="noopener">@skalkova.michaela</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="work">
+      <a href="https://www.skami.cz/#portfolio"><img src="portfolio-jitkita.png" alt="Jitkita" loading="lazy">Jitkita</a>
+      <a href="https://www.skami.cz/#portfolio"><img src="portfolio-orikiddo.png" alt="Orrikido" loading="lazy">Orrikido</a>
+      <a href="https://www.skami.cz/#portfolio"><img src="portfolio-cabs.png" alt="CABS" loading="lazy">Cestovní agentura CABS</a>
+      <a href="https://www.skami.cz/#portfolio"><img src="portfolio-rosteme.png" alt="Rosteme spolu" loading="lazy">Komunita Rosteme spolu</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="wrap narrow" style="padding-top:1rem">
+  <div class="sec-head"><span class="label">Časté otázky</span><h2>Na co se <em>ptáš</em></h2></div>
+  <details><summary>Musím ti dávat přístup k účtu?</summary><p>Ne. Stačí mi tvůj profil, procházím ho stejně jako tvoje budoucí zákaznice. Pokud máš soukromý účet, jen mi potvrdíš žádost o sledování.</p></details>
+  <details><summary>Mám málo příspěvků. Má audit smysl?</summary><p>Ano, možná ještě větší. Na začátku se profil nastavuje nejsnáz a ušetříš si práci, kterou bys jinak musela předělávat.</p></details>
+  <details><summary>Co když budu mít k auditu otázky?</summary><p>V základním auditu je jedno krátké upřesnění zprávou. Pokud si chceš všechno projít a probrat, vyber balíček s konzultací.</p></details>
+  <details><summary>Upravíš mi profil i sama?</summary><p>Audit ti řekne co a v jakém pořadí upravit. Pokud budeš chtít pomoct s realizací, domluvíme se a cenu auditu ti odečtu.</p></details>
+  <details><summary>Jak dlouho budu na audit čekat?</summary><p>Do 5 dnů od platby. Když spěcháš, napiš mi a domluvíme se na dřívějším termínu.</p></details>
+</section>
+
+<!-- CLOSING -->
+<section style="padding-bottom:1rem">
+  <div class="wrap narrow closing">
+    <span class="label">Tak co?</span>
+    <h2>Za týden můžeš mít profil, který <em>konečně dává smysl</em></h2>
+    <p class="muted">Můžeš dál zkoušet a doufat. Nebo si za 490 Kč necháš říct, co přesně změnit, a začneš ještě tento týden.</p>
+    <a class="btn" href="#objednat">Chci audit profilu</a>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="objednat">
+  <span class="circle" style="width:20rem;height:20rem;background:var(--mint);opacity:.14;left:-9rem;top:0" aria-hidden="true"></span>
+  <div class="wrap narrow" style="position:relative">
+    <div class="form-box">
+      <div class="thanks" id="thanks" hidden>
+        <h3>Děkuju, mám to!</h3>
+        <p>Ozvu se ti na e-mail nebo do zpráv s podklady k platbě. Pak se pustím do tvého profilu.</p>
+      </div>
+      <div class="sec-head" style="margin:0">
+        <span class="label">Objednávka</span>
+        <h2>Chci <em>profil, který prodává</em></h2>
+        <p class="muted">Vyplň pár údajů a já se ti ozvu s podklady k platbě. Nebo mi rovnou <a href="https://ig.me/m/skalkova.michaela" target="_blank" rel="noopener">napiš do zpráv na Instagramu</a>.</p>
+      </div>
+      <form action="https://formspree.io/f/xrevpzbb" method="POST" id="orderForm">
+        <input type="hidden" name="_subject" value="Objednávka: Audit Instagramu (Profil, který prodává)">
+        <input type="hidden" name="_next" value="https://www.skami.cz/audit-instagramu.html?odeslano=1#objednat">
+        <div class="f2">
+          <label class="f">Jméno<input type="text" name="jmeno" autocomplete="name" required></label>
+          <label class="f">E-mail<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label class="f">Tvůj Instagram<input type="text" name="instagram" placeholder="@tvujprofil" required></label>
+        <fieldset>
+          <legend>Balíček</legend>
+          <label class="opt"><input type="radio" name="balicek" value="Audit Instagramu – 490 Kč" id="p-audit" checked><span>Audit Instagramu</span><b>490 Kč</b></label>
+          <label class="opt"><input type="radio" name="balicek" value="Audit + konzultace – 890 Kč" id="p-konzultace"><span>Audit + konzultace</span><b>890 Kč</b></label>
+          <label class="opt"><input type="radio" name="balicek" value="Audit + strategie – 2 190 Kč" id="p-strategie"><span>Audit + strategie</span><b>2 190 Kč</b></label>
+        </fieldset>
+        <label class="f">Co tě na profilu nejvíc trápí? <span class="small" style="font-weight:400">(nepovinné)</span><textarea name="zprava" placeholder="Třeba: mám sledující, ale nikdo nekupuje…"></textarea></label>
+        <label class="consent"><input type="checkbox" name="souhlas" value="ano" required><span>Souhlasím se zpracováním osobních údajů podle <a href="gdpr.html">zásad ochrany osobních údajů</a> a s <a href="vop.html">obchodními podmínkami</a>.</span></label>
+        <button type="submit" class="btn">Odeslat objednávku</button>
+        <p class="small">Odesláním se k ničemu nezavazuješ. Platíš až po domluvě.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 SKAMI Design · Michaela Skalková · IČO 24108073</span>
+    <span class="row" style="gap:1.25rem"><a href="https://www.skami.cz/">skami.cz</a><a href="vop.html">Obchodní podmínky</a><a href="gdpr.html">GDPR</a></span>
+  </div>
+</footer>
+
+<script>
+// Tlačítko u balíčku předvybere balíček ve formuláři
+document.querySelectorAll('[data-pkg]').forEach(function(a){
+  a.addEventListener('click',function(){
+    var r=document.getElementById('p-'+a.dataset.pkg); if(r) r.checked=true;
+  });
+});
+// Poděkování po odeslání (Formspree přesměruje zpět s ?odeslano=1)
+if(new URLSearchParams(location.search).get('odeslano')==='1'){
+  document.getElementById('thanks').hidden=false;
+  document.getElementById('orderForm').hidden=true;
+}
+</script>
+</body>
+</html>
