@@ -18,7 +18,7 @@
 <style>
 :root{
   --bg:#16211a; --panel:#1f2c24; --panel2:#2b362e; --line:#3d4b41;
-  --fg:#f4f8f5; --muted:#b4c2b8; --mint:#9fd4b0; --mint-l:#d5f0de; --mauve:#c0a0a5; --pink:#e1b6c8; --cream:#f7f3ed;
+  --fg:#f4f8f5; --muted:#b4c2b8; --mint:#9fd4b0; --mint-l:#d5f0de; --mauve:#ce97ad; --pink:#b85585; --cream:#f7f3ed;
   --display:"Playfair Display",Georgia,"Times New Roman",serif;
   --body:"Source Sans 3","Source Sans Pro","Segoe UI",system-ui,sans-serif;
   color-scheme:dark;
@@ -75,12 +75,12 @@ section{padding:4.5rem 0;position:relative;overflow:hidden}
 /* mistakes */
 .light{background:var(--cream);color:#1f2c24}
 .light h2,.light h3{color:#16211a}
-.light h2 em{color:#a36e87}
-.light .label{color:#a36e87}
+.light h2 em{color:#b85585}
+.light .label{color:#b85585}
 .light .muted{color:#5d6a61}
 .mistakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 .mist{background:#fff;border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;gap:.6rem}
-.mist .n{font-family:var(--display);font-style:italic;font-weight:700;font-size:2.4rem;color:#a36e87;line-height:1}
+.mist .n{font-family:var(--display);font-style:italic;font-weight:700;font-size:2.4rem;color:#b85585;line-height:1}
 
 /* check */
 .checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
@@ -107,8 +107,8 @@ section{padding:4.5rem 0;position:relative;overflow:hidden}
 .pkg.rec{background:#16211a;color:var(--fg);border-color:#16211a}
 .pkg.rec h3{color:var(--mint-l)}
 .pkg.rec .muted{color:var(--muted)}
-.pkg .tag{position:absolute;top:-.85rem;left:1.6rem;background:#a36e87;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px}
-.price{font-family:var(--display);font-size:2.6rem;font-weight:700;line-height:1;color:#a36e87}
+.pkg .tag{position:absolute;top:-.85rem;left:1.6rem;background:#b85585;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px}
+.price{font-family:var(--display);font-size:2.6rem;font-weight:700;line-height:1;color:#b85585}
 .pkg.rec .price{color:var(--mint)}
 .price s{font-family:var(--body);font-size:1rem;font-weight:400;color:#8a948d;margin-left:.4rem}
 .pkg.rec .price s{color:var(--muted)}
@@ -190,10 +190,10 @@ legend{font-weight:600;font-size:.95rem;margin-bottom:.45rem}
 /* trust */
 .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 .q{background:#fff;border-radius:24px;padding:1.9rem 1.7rem 1.7rem;display:flex;flex-direction:column;gap:1.1rem;margin:0;box-shadow:0 1px 2px rgba(22,33,26,.06)}
-.q .qmark{font-family:var(--display);font-style:italic;font-weight:700;font-size:3rem;line-height:1;color:#a36e87}
+.q .qmark{font-family:var(--display);font-style:italic;font-weight:700;font-size:3rem;line-height:1;color:#b85585}
 .q blockquote{margin:0;font-size:1.02rem;line-height:1.55;color:#2b362e;flex:1}
 .q figcaption{display:flex;align-items:center;gap:.8rem}
-.q figcaption .av{width:2.6rem;height:2.6rem;flex:none;border-radius:50%;background:#dec4c8;color:#16211a;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:1.1rem}
+.q figcaption .av{width:2.6rem;height:2.6rem;flex:none;border-radius:50%;background:#ce97ad;color:#16211a;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:1.1rem}
 .q figcaption b{display:block;color:#16211a}
 .q figcaption span{font-size:.88rem;color:#5d6a61}
 .q.hl{background:#16211a}
@@ -263,7 +263,7 @@ footer a:hover{color:var(--mint)}
     <div class="hero-visual">
       <span class="circle hv1" aria-hidden="true"></span>
       <span class="circle hv2" aria-hidden="true"></span>
-      <img src="audit-instagramu-telefon.png" alt="Ukázka instagramového profilu v telefonu" width="880" height="1700">
+      <img src="audit-instagramu-telefon.png" alt="Ukázka instagramového profilu v telefonu" width="880" height="1616">
     </div>
   </div>
 </header>
@@ -323,7 +323,7 @@ footer a:hover{color:var(--mint)}
         <p class="muted">Působí posledních 9 příspěvků jako jedna značka, nebo jako nástěnka?</p>
         <div class="grids">
           <div><span class="small">Nahodile</span><div class="g9"><i style="background:#e85c46"></i><i style="background:#4682c8"></i><i style="background:#fad23c"></i><i style="background:#282828"></i><i style="background:#8cc85a"></i><i style="background:#e678b4"></i><i style="background:#7850a0"></i><i style="background:#faa03c"></i><i style="background:#5abec8"></i></div></div>
-          <div><span class="small">Jako značka</span><div class="g9"><i style="background:#16211a"></i><i style="background:#dec4c8"></i><i style="background:#9fd4b0"></i><i style="background:#eae4de"></i><i style="background:#a36e87"></i><i style="background:#16211a"></i><i style="background:#9fd4b0"></i><i style="background:#eae4de"></i><i style="background:#dec4c8"></i></div></div>
+          <div><span class="small">Jako značka</span><div class="g9"><i style="background:#16211a"></i><i style="background:#ce97ad"></i><i style="background:#9fd4b0"></i><i style="background:#eae4de"></i><i style="background:#b85585"></i><i style="background:#16211a"></i><i style="background:#9fd4b0"></i><i style="background:#eae4de"></i><i style="background:#ce97ad"></i></div></div>
         </div>
       </div>
       <div class="chk">
