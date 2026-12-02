@@ -1378,6 +1378,9 @@
     font-size: 28px;
   }
 
+  .modal-image { grid-column: 1 / -1; max-width: 460px; margin: 0 auto; }
+  .modal-image img { width: 100%; height: auto; border-radius: 6px; display: block; }
+
   .modal-note {
     text-align: center;
     font-size: 13px;
@@ -3363,6 +3366,45 @@
         </div>
       </div>
 
+      <div class="portfolio-slide" onclick="openModal('lipove')">
+        <div class="portfolio-slide-bg"><img src="portfolio-lipove.jpg" alt="Lipové kouzlo"></div>
+        <div class="portfolio-slide-overlay"></div>
+        <div class="portfolio-slide-content">
+          <span class="portfolio-slide-client">Lipové kouzlo – dřevěné gravírované dárky</span>
+          <h3>Web, brand &amp; Instagram</h3>
+          <div class="portfolio-slide-tags">
+            <span class="tag">Web</span><span class="tag">Brand identita</span><span class="tag">Instagram</span>
+          </div>
+          <span class="portfolio-slide-cta">Zobrazit detail →</span>
+        </div>
+      </div>
+
+      <div class="portfolio-slide" onclick="openModal('kvetylu')">
+        <div class="portfolio-slide-bg"><img src="portfolio-kvetylu.jpg" alt="Květy Lu"></div>
+        <div class="portfolio-slide-overlay"></div>
+        <div class="portfolio-slide-content">
+          <span class="portfolio-slide-client">Květy Lu – dřevěné dekorace</span>
+          <h3>Prezentační web s poptávkovým košíkem</h3>
+          <div class="portfolio-slide-tags">
+            <span class="tag">Web</span><span class="tag">Poptávkový košík</span>
+          </div>
+          <span class="portfolio-slide-cta">Zobrazit detail →</span>
+        </div>
+      </div>
+
+      <div class="portfolio-slide" onclick="openModal('znacka')">
+        <div class="portfolio-slide-bg"><img src="portfolio-znacka.jpg" alt="Značka od základů"></div>
+        <div class="portfolio-slide-overlay"></div>
+        <div class="portfolio-slide-content">
+          <span class="portfolio-slide-client">Značka od základů – můj vlastní web</span>
+          <h3>Web pro online výzvy</h3>
+          <div class="portfolio-slide-tags">
+            <span class="tag">Web</span><span class="tag">Výzvy</span><span class="tag">Reference</span>
+          </div>
+          <span class="portfolio-slide-cta">Zobrazit detail →</span>
+        </div>
+      </div>
+
       <div class="portfolio-slide" onclick="openModal('orrikido')">
         <div class="portfolio-slide-bg"><img src="portfolio-orikiddo.png" alt="Orrikido"></div>
         <div class="portfolio-slide-overlay"></div>
@@ -3414,6 +3456,9 @@
       <div class="portfolio-slider-dot" onclick="goToPortfolio(3)"></div>
       <div class="portfolio-slider-dot" onclick="goToPortfolio(4)"></div>
       <div class="portfolio-slider-dot" onclick="goToPortfolio(5)"></div>
+      <div class="portfolio-slider-dot" onclick="goToPortfolio(6)"></div>
+      <div class="portfolio-slider-dot" onclick="goToPortfolio(7)"></div>
+      <div class="portfolio-slider-dot" onclick="goToPortfolio(8)"></div>
     </div>
 
     </div>
@@ -3675,7 +3720,10 @@
         { label: 'Stories šablony' },
         { label: 'Celková identita – mockup' },
       ],
-      note: 'Obrázky budou doplněny skutečnými ukázkami'
+      images: [
+        { src: 'ref-cabs-case.jpg', label: 'Vizuální identita' },
+        { src: 'ref-cabs-web.jpg', label: 'Web – PC a mobil' },
+      ]
     },
     sn: {
       url: null,
@@ -3690,6 +3738,47 @@
         { label: 'Brand manuál' },
       ],
       note: 'Obrázky budou doplněny skutečnými ukázkami'
+    },
+    norna: {
+      url: null,
+      client: 'NORNA – nordická háčkovaná značka',
+      title: 'Brand identity pro tvůrkyni',
+      tags: ['Brand identita', 'Logo', 'Šablony sítí'],
+      desc: 'Norna je fiktivní značka háčkovaných košíků a tašek. Měla prodávat klid a rituál, ne jen úložný prostor, a vypadat jako severský domov, ne jako běžný handmade. Logo tvoří dvě propletené smyčky jako háčkovaný uzel, paleta má sedm odstínů a jemné písmo s klidnými fotkami dělá z feedu domov.',
+      images: [
+        { src: 'ref-norna-case.jpg', label: 'Vizuální identita (fiktivní projekt)' },
+      ]
+    },
+    lipove: {
+      url: 'https://lipovekouzlo.cz',
+      client: 'Lipové kouzlo – dřevěné gravírované dárky',
+      title: 'Web, brand &amp; Instagram',
+      tags: ['Web', 'Brand identita', 'Instagram'],
+      desc: 'Jedno místo s celou nabídkou dárků na gravírování, kde si je zákaznice může vybrat a poptat. Web ve stylu e-shopu s košíkem, který se odešle jako poptávka přímo do jejího e-mailu. Instagram má šablony a výběry ve stejném stylu.',
+      images: [
+        { src: 'ref-lipove-web.jpg', label: 'Web – PC a mobil' },
+        { src: 'ref-lipove-case.jpg', label: 'Vizuální identita' },
+      ]
+    },
+    kvetylu: {
+      url: 'https://kvetylu.cz',
+      client: 'Květy Lu – dřevěné dekorace',
+      title: 'Prezentační web s poptávkovým košíkem',
+      tags: ['Web', 'Poptávkový košík'],
+      desc: 'Místo, kde si dřevěné dekorace prohlédnou i zákaznice, které nejsou na sociálních sítích. Přehledný web s kategoriemi a poptávkovým košíkem, jemným vzhledem a dobrým kontrastem. Hned pod bannerem je pruh Kde mě potkáte s termíny trhů.',
+      images: [
+        { src: 'ref-kvetylu-web.jpg', label: 'Web – PC a mobil' },
+      ]
+    },
+    znacka: {
+      url: 'https://znackaodzakladu.cz',
+      client: 'Značka od základů – můj vlastní web',
+      title: 'Web pro online výzvy',
+      tags: ['Web', 'Výzvy', 'Reference'],
+      desc: 'Místo, kde se o výzvách všechno dozví a rovnou se přihlásí. Vlastní doména, přehled výzev s termíny, reference a hodnocení, průvodce zdarma i adventní kalendář.',
+      images: [
+        { src: 'ref-znacka-web.jpg', label: 'Web – PC a mobil' },
+      ]
     },
     orrikido: {
       url: 'https://orikiddo.at/',
@@ -3740,7 +3829,12 @@
     if (!p) return;
 
     const tagsHtml = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
-    const galleryHtml = p.gallery.map(g => `
+    const galleryHtml = p.images ? p.images.map(g => `
+      <div class="modal-image">
+        <img src="${g.src}" alt="${g.label}" loading="lazy">
+        <p class="modal-gallery-label">${g.label}</p>
+      </div>
+    `).join('') : p.gallery.map(g => `
       <div>
         <div class="modal-gallery-item">
           <div class="modal-gallery-placeholder">🖼</div>
@@ -3754,7 +3848,6 @@
       <p class="modal-client">${p.client}</p>
       <h2>${p.title}</h2>
       <div class="modal-tags">${tagsHtml}</div>
-      ${liveBtn}
       ${liveBtn}
       <p class="modal-desc">${p.desc}</p>
       <div class="modal-gallery">${galleryHtml}</div>
