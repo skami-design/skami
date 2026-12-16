@@ -1,0 +1,6 @@
+/* Ostré hrany – minimalistický, nadčasový vzhled. Kruhy (motiv značky) zůstávají. */
+.btn,.ghost,.what,.ban,.rail .ban,.rail .ban:first-child,.rail .ban:last-child,.zoz,.tile,.aboutban,.cap,.ph-block,figure,.grid a,input,textarea,select,.step img,.quotes figure,.quotes figure:nth-child(even),.cover small,.bar,.ctrl button,.acc,details,summary,.pkg,.mist,.chk,.ex,.note{border-radius:0!important}
+.ph img,.cover img,.rail .cover img,.aboutban img{border-radius:0!important}
+.tile img,.tile .im,.strip img{border-radius:0!important}
+.fc,.fc img,.c2,.c2 img,.c4,.c4.sn{border-radius:0!important}
+.what{border-radius:0!important}
