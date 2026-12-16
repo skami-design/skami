@@ -13,7 +13,7 @@ main{max-width:640px;margin:auto;padding:32px 18px 48px}
 h1{font:600 34px/1.15 'Playfair Display',serif;margin:0 0 10px}
 h2{font:italic 500 23px 'Playfair Display',serif;margin:34px 0 6px;border-bottom:2px solid #c0a0a5;padding-bottom:4px}
 label{display:block;font-weight:600;margin:18px 0 6px}
-textarea,input{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #9fd4b0;border-radius:10px;padding:12px}
+textarea,input,select{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #9fd4b0;border-radius:10px;padding:12px}
 textarea{min-height:96px;resize:none;overflow:hidden}
 textarea:focus,input:focus{outline:2px solid #2b362e}
 button{width:100%;margin-top:30px;padding:16px;font:600 18px 'Source Sans 3',sans-serif;background:#16211a;color:#fff;border:0;border-radius:40px;cursor:pointer}
@@ -39,6 +39,7 @@ const DOTAZNIK = {
   casti: [
     ["O tobě", ["Co teď děláš a jak vypadá tvůj běžný týden?", "Proč chceš pomáhat ženám ve službách s weby a online prezentací?"]],
     ["Co už umíš", ["Jaké máš zkušenosti s weby, grafikou a sítěmi? Co už jsi sama vytvořila?", "V čem si věříš a co ti naopak dělá největší starost?"]],
+    ["Na kolik si věříš (1 = vůbec, 10 = zvládám s přehledem)", [{s:"Strategie a vlastní značka"}, {s:"Instagramové příspěvky"}, {s:"Stories"}, {s:"Reels"}, {s:"Obsahový plán"}, {s:"Psaní textů"}, {s:"Focení"}, {s:"Canva nebo jiná grafika"}, {s:"Tvorba webů"}, {s:"Práce s AI"}, "S jakými nástroji a aplikacemi už pracuješ a na co je používáš?"]],
     ["Kam chceš dojít", ["Komu konkrétně chceš pomáhat?", "Co bys chtěla za půl roku nabízet?", "Co by se muselo stát, abys řekla, že se ti to povedlo?"]],
     ["Tvoje značka dnes", ["Co už ke své značce máš (logo, barvy, ceník, grafiku, web)? Pošli sem i odkazy.", "Kdo ti web a grafiku dělal? Co se ti na nich líbí a co bys změnila?", "Jak k tobě dnes chodí zákaznice?"]],
     ["Tvůj nový směr", ["Jak si ho představuješ vedle toho, co děláš teď? Pod stejným jménem a profilem, nebo zvlášť?", "Jak bys chtěla, aby na tebe nový směr působil? Co se ti líbí u jiných?"]],
@@ -51,11 +52,13 @@ let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 $("h").textContent=D.nazev; $("intro").textContent=D.uvod; document.title=D.nazev+" | Skami Design";
 const qs=[["Jméno",null]]; D.casti.forEach(([t,a])=>a.forEach(q=>qs.push([q,t])));
 let last=null;
-qs.forEach(([q,t],i)=>{
+qs.forEach((item,i)=>{
+  const t=item[1], sc=typeof item[0]==="object", q=sc?item[0].s:item[0]; item[0]=q;
   if(t&&t!==last){const h=document.createElement("h2");h.textContent=t;$("f").append(h);last=t}
   const l=document.createElement("label");l.textContent=q;l.htmlFor="q"+i;
-  const x=document.createElement(i?"textarea":"input");x.id="q"+i;x.value=saved[q]||"";
-  const grow=()=>{if(i){x.style.height="auto";x.style.height=x.scrollHeight+2+"px"}};
+  const x=document.createElement(sc?"select":i?"textarea":"input");x.id="q"+i;
+  if(sc)["","1","2","3","4","5","6","7","8","9","10"].forEach(v=>x.add(new Option(v||"vyber",v)));x.value=saved[q]||"";
+  const grow=()=>{if(x.tagName==="TEXTAREA"){x.style.height="auto";x.style.height=x.scrollHeight+2+"px"}};
   x.oninput=()=>{grow();saved[q]=x.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
   $("f").append(l,x);grow();
 });
