@@ -37,3 +37,8 @@
 
 .i-mentoring{left:20%;top:1%;animation-delay:-3s}
 @media(max-width:820px){.i-mentoring{left:24%;top:-2%}}
+.me{height:94%!important;left:50%;transform:translateX(-50%)}
+.i-mentoring{left:50%!important;top:-3%!important;margin-left:-58px}
+.i-strategie{left:0!important;top:24%!important}.i-audity{left:4%!important;top:60%!important}
+.i-weby{right:0!important;left:auto!important;top:24%!important}.i-identita{right:4%!important;left:auto!important;top:60%!important}
+@media(max-width:820px){.i-mentoring{margin-left:-43px;top:-4%!important}.i-strategie{top:22%!important}.i-weby{top:22%!important}.i-audity{top:58%!important}.i-identita{top:58%!important}}
