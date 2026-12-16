@@ -43,3 +43,18 @@
 .i-weby{right:0!important;left:auto!important;top:24%!important}.i-identita{right:4%!important;left:auto!important;top:60%!important}
 @media(max-width:820px){.i-mentoring{margin-left:-43px;top:-4%!important}.i-strategie{top:22%!important}.i-weby{top:22%!important}.i-audity{top:58%!important}.i-identita{top:58%!important}}
 .hero2{padding-bottom:0}.hero2+section{padding-top:28px!important}.hero2+section .what{margin-top:0}
+
+/* lehčí, hravější styl */
+.mintc{background:var(--ml);color:var(--g);overflow:hidden;position:relative}.mintc h2 em{color:var(--r)}
+.mintc input,.mintc textarea{background:#fff;border:1px solid #2b362e1f}.mintc a{color:var(--r)}
+.mintc:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--m);opacity:.35;right:-110px;top:-120px}
+.mintc:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:var(--rl);opacity:.35;left:-50px;bottom:-60px}
+.mintc .w{position:relative;z-index:1}
+.quotes{display:flex!important;columns:auto!important;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:30px!important;padding-bottom:6px}
+.quotes::-webkit-scrollbar{display:none}.quotes figure{flex:0 0 min(380px,82vw);scroll-snap-align:start;margin:0;background:#fff;border-radius:28px 28px 28px 6px;font-size:15.5px}
+.quotes figure:nth-child(even){border-radius:28px 28px 6px 28px;background:var(--ml)}
+section{padding:60px 0}
+h2{position:relative}
+.what{border-radius:999px;padding:22px 40px}
+@media(max-width:820px){.what{border-radius:26px}section{padding:44px 0}}
+.quotes{align-items:flex-start}
