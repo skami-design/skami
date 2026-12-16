@@ -69,4 +69,24 @@ function upd(){const m=R.scrollWidth-R.clientWidth,p=m?R.scrollLeft/m:0;F.style.
 const step=d=>R.scrollBy({left:d*R.querySelector('.ban').offsetWidth,behavior:'smooth'});
 PR.onclick=()=>step(-1);NX.onclick=()=>step(1);R.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 </script>
+<script>
+(function(){var hv=document.querySelector('.hv');if(!hv)return;
+var ics=['i-strategie','i-weby','i-audity','i-identita','i-mentoring'].map(function(c){return hv.querySelector('.'+c)}).filter(Boolean),n=ics.length;
+var ring=document.createElement('i');ring.className='orbit';hv.insertBefore(ring,hv.firstChild);
+var ang=0,paused=false,hov=-1,last=0,boost=ics.map(function(){return 0}),act=-1,
+rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ics.forEach(function(el,i){var on=function(){paused=true;hov=i},off=function(){paused=false;hov=-1};
+el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',off);el.addEventListener('focus',on);el.addEventListener('blur',off)});
+function draw(t){var dt=Math.min(50,t-last)||16;last=t;if(!paused&&!rm)ang+=dt*0.00009;
+var W=hv.clientWidth,H=hv.clientHeight,small=W<460,rx=W/2-(small?46:68),ry=H/2-(small?58:60),cx=W/2,cy=H*0.54;
+ring.style.width=rx*2+'px';ring.style.height=ry*2+'px';var best=-1,bk=0;
+ics.forEach(function(el,i){var a=ang+i*2*Math.PI/n-Math.PI/2,s=Math.sin(a),k=Math.pow(Math.max(0,-s),3),
+x=cx+rx*Math.cos(a),y=cy+ry*s;boost[i]+=((hov===i?.2:0)-boost[i])*.15;
+var sc=(small?.8:.82)+.48*k+boost[i],w=el.offsetWidth,h=el.offsetHeight;
+el.style.transform='translate('+(x-w/2).toFixed(1)+'px,'+(y-h/2).toFixed(1)+'px) scale('+sc.toFixed(3)+')';
+el.style.zIndex=s>.35?1:3;el.classList.toggle('back',s>.35);if(k>bk){bk=k;best=i}});
+if(best!==act&&bk>.6){act=best;ics.forEach(function(el,i){el.classList.toggle('act',i===act)})}
+if(!rm||!draw.once){draw.once=1;requestAnimationFrame(draw)}}
+requestAnimationFrame(draw)})();
+</script>
 </body></html>
