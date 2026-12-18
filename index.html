@@ -52,7 +52,13 @@
             js.id = '3-b6fcc542fb021c84fdaff536dd0a74a1'; js.dataset.a = 'skamidesign'; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
         }(window, document, 'script', 'ecmwidget', 'https://d70shl7vidtft.cloudfront.net/widget.js'));
       </script>
-      <div id="f-3-b6fcc542fb021c84fdaff536dd0a74a1"></div>
+      <div id="f-3-b6fcc542fb021c84fdaff536dd0a74a1"></div><script>
+(function(){var box=document.querySelector('.guide-f');if(!box)return;
+function top(e){while(e.parentElement&&e.parentElement!==box&&!e.parentElement.querySelector('input,button,label'))e=e.parentElement;return e}
+function clean(){box.querySelectorAll('img').forEach(function(i){top(i).style.display='none'});
+box.querySelectorAll('*').forEach(function(e){if(!e.children.length&&/^\s*Stáhni si zdarma/i.test(e.textContent))top(e).style.display='none'})}
+new MutationObserver(clean).observe(box,{childList:true,subtree:true});clean()})();
+</script>
     </div></div></div></section>
 <section class="mintc" id="schuzka"><div class="w narrow"><span id="kontakt"></span><h2>Pověz mi o své <em>značce.</em></h2><p>Napiš, co tě trápí a kdy máš čas na hovor. Ozvu se ti.</p>
 <form action="https://formspree.io/f/xrevpzbb" method="POST"><input type="hidden" name="_next" value="https://skami.cz?odeslano=1"><input name="jmeno" placeholder="Tvoje jméno" aria-label="Tvoje jméno" required><input type="email" name="email" placeholder="Tvůj e-mail" aria-label="Tvůj e-mail" required><input name="znacka" placeholder="Tvoje značka (nepovinné)" aria-label="Tvoje značka"><textarea name="zprava" rows="4" placeholder="Co tě trápí, s čím máš problém?" aria-label="Co tě trápí" required></textarea><input name="cas" placeholder="Kdy máš čas na hovor?" aria-label="Kdy máš čas"><label style="font-size:15px"><input type="checkbox" required style="width:auto;margin-right:8px">Souhlasím se zpracováním údajů podle <a href="gdpr.html">zásad GDPR</a>.</label><button class="btn">Odeslat zprávu →</button></form>
