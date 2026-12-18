@@ -115,3 +115,17 @@ main{overflow-x:clip}
 .art .dt{font-size:14px;color:#777;margin:0}
 .fullq-by a{color:var(--r);text-decoration:none}.fullq-by a:hover{text-decoration:underline}
 .guide-f img{display:none!important}
+
+/* další projekty */
+.dl-lead{max-width:720px;font-size:19px;line-height:1.55;margin:0 0 34px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dl-c{padding:44px 40px 46px;display:flex;flex-direction:column;align-items:flex-start}
+.dl-c h3{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.1;margin:0 0 16px}
+.dl-c h3 em{font-style:italic}
+.dl-i{font-size:18px;line-height:1.55;margin:0 0 22px}
+.dl-h{font-weight:600;margin:0 0 8px}
+.dl-c ul{margin:0 0 30px;padding-left:20px;line-height:1.65}.dl-c li{margin-bottom:6px}
+.dl-c .btn{margin-top:auto}
+.dl-m{background:#d5f0de;color:#16211a}.dl-m .lab,.dl-m h3 em{color:#b85585}
+.dl-g{background:#2b362e;color:#f7f3ea}.dl-g .lab{color:#9fd4b0}.dl-g h3 em{color:#ce97ad}
+@media(max-width:820px){.dl{grid-template-columns:1fr}.dl-c{padding:32px 24px 34px}}
