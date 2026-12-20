@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Přepíšu ti bio na Instagramu zdarma | SKAMI Design</title>
+<meta name="description" content="Pošli mi odkaz na svůj Instagram a do 3 dnů dostaneš nové bio. Zdarma, stačí e-mail.">
+<meta property="og:title" content="Přepíšu ti bio na Instagramu zdarma">
+<meta property="og:description" content="Pošli mi svůj profil a do 3 dnů dostaneš nové bio. Zdarma.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.skami.cz/bio-zdarma.html">
+<link rel="canonical" href="https://www.skami.cz/bio-zdarma.html">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#16211a; --panel:#1f2c24; --panel2:#2b362e; --line:#3d4b41;
+  --fg:#f4f8f5; --muted:#b4c2b8; --mint:#9fd4b0; --mint-l:#d5f0de; --mauve:#ce97ad; --pink:#b85585; --cream:#f7f3ed;
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3","Source Sans Pro","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+html{overflow-x:clip}
+[hidden]{display:none!important}
+img{max-width:100%;display:block}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.5 var(--body);overflow-x:hidden}
+a{color:var(--mint)}
+.wrap{max-width:68rem;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));position:relative}
+.narrow{max-width:46rem}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,6.2vw,3.9rem);color:var(--mint-l);font-weight:700}
+h1 em,h2 em{color:var(--pink);font-style:italic}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--mint-l)}
+h3{font-size:1.35rem;color:var(--mint-l)}
+p{margin:0;max-width:62ch}
+.label{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+.lead{font-size:1.1rem}
+.muted{color:var(--muted)}
+.small{font-size:.92rem;color:var(--muted)}
+section{padding:2.75rem 0;position:relative;overflow:hidden}
+.sec-head{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.4rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:var(--mint);color:var(--bg);border:0;border-radius:999px;padding:.85rem 1.7rem;font:700 1.02rem var(--body);min-height:50px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--mint-l)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);color:var(--fg);border-radius:999px;padding:.8rem 1.5rem;min-height:50px;text-decoration:none;font-weight:600}
+.ghost:hover{border-color:var(--mint)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+.circle{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.25rem;padding-bottom:1.25rem}
+.top .logo{font-size:.85rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);text-decoration:none}
+.top a.back{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.top a.back:hover{color:var(--mint)}
+.form-box{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:1.6rem;display:flex;flex-direction:column;gap:1.1rem}
+form{display:flex;flex-direction:column;gap:1rem}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label.f{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.95rem}
+input[type=text],input[type=email],textarea{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:.8rem .95rem;min-height:50px;width:100%}
+input:focus,textarea:focus{border-color:var(--mint);outline:none}
+textarea{min-height:7rem;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem}
+legend{font-weight:600;font-size:.95rem;margin-bottom:.45rem}
+.opt{display:flex;gap:.8rem;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:.8rem 1rem;cursor:pointer;min-height:54px}
+.opt:has(input:checked){border-color:var(--mint);background:var(--panel2)}
+.opt input{accent-color:var(--mint);width:1.15rem;height:1.15rem;flex:none}
+.opt span{flex:1}
+.opt b{color:var(--mint);white-space:nowrap}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;color:var(--muted)}
+.consent input{accent-color:var(--mint);margin-top:.3rem}
+.thanks{background:var(--mint-l);color:#16211a;border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;gap:.5rem}
+.thanks h3{color:#16211a}
+
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2rem;font-size:.9rem;color:var(--muted)}
+footer .row{justify-content:space-between}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--mint)}
+.hero{padding:1.5rem 0 1.5rem}
+.hero .wrap{display:flex;flex-direction:column;gap:1.1rem;position:relative;z-index:1}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.three .get{border-top:2px solid var(--mint);padding-top:.7rem;display:flex;flex-direction:column;gap:.4rem}
+.three .n{font-family:var(--display);font-style:italic;font-weight:700;font-size:2rem;color:var(--pink);line-height:1}
+@media(max-width:720px){.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="wrap top">
+  <a class="logo" href="https://www.skami.cz/">SKAMI Design</a>
+  <a class="back" href="https://www.skami.cz/">Zpět na web</a>
+</div>
+
+<header class="hero">
+  <span class="circle" style="width:16rem;height:16rem;background:var(--mint);opacity:.14;right:-6rem;top:-2rem" aria-hidden="true"></span>
+  <div class="wrap narrow">
+    <span class="label">Zdarma</span>
+    <h1>Přepíšu ti <em>bio</em> na Instagramu</h1>
+    <p class="lead">Většina bio neřekne, co prodáváš ani komu. Pošli mi svůj profil a do 3 dnů dostaneš nové bio, které to řekne.</p>
+    <p><a class="btn" href="#formular">Chci nové bio</a></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap narrow">
+    <div class="three">
+      <div class="get"><span class="n">1</span><h3>Pošleš profil</h3><p class="muted">Stačí e-mail a odkaz na tvůj Instagram.</p></div>
+      <div class="get"><span class="n">2</span><h3>Podívám se</h3><p class="muted">Projdu tvé současné bio a to, co nabízíš.</p></div>
+      <div class="get"><span class="n">3</span><h3>Dostaneš nové bio</h3><p class="muted">Do 3 dnů ti ho pošlu e-mailem, hotové k vložení.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="formular">
+  <span class="circle" style="width:20rem;height:20rem;background:var(--mint);opacity:.14;left:-9rem;top:0" aria-hidden="true"></span>
+  <div class="wrap narrow" style="position:relative">
+    <div class="form-box">
+      <script>
+        (function (w,d,s,o,f,js,fjs) {
+          w['ecm-widget']=o;w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
+          js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
+          js.id = '11-5e98f8ef6dfe00cb568981584ec149e7'; js.dataset.a = 'skamidesign'; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+        }(window, document, 'script', 'ecmwidget', 'https://d70shl7vidtft.cloudfront.net/widget.js'));
+      </script>
+      <div id="f-11-5e98f8ef6dfe00cb568981584ec149e7"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 SKAMI Design · Michaela Skalková · IČO 24108073</span>
+    <span class="row" style="gap:1.25rem"><a href="https://www.skami.cz/">skami.cz</a><a href="vop.html">Obchodní podmínky</a><a href="gdpr.html">GDPR</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
