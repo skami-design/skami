@@ -1,0 +1,44 @@
+/* Stránky služeb – navazuje na style.css a sharp.css, ostré hrany */
+.sv-hero{padding:34px 0 10px}
+.sv-hero .ban{margin-bottom:0;min-height:380px}
+.sv-hero h1{font-size:clamp(36px,4.6vw,58px);margin-bottom:16px}
+.sv-hero h1 em{display:block}
+.dark h1 em{color:var(--rl)}
+.sv-hero .sub{max-width:480px;opacity:.92}
+.sv-hero .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.sv-hero .btns .btn{margin-top:0}
+.sv-hero .dark .btn.o,.sv-hero .dark .btn.o:hover{color:#fff}
+.sv-face{overflow:hidden;background:var(--ml)}
+.sv-face:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(159,212,176,.55);left:50%;margin-left:-150px;top:50px}
+.sv-face img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:94%;width:auto;max-width:92%;object-fit:contain;object-position:bottom}
+.sv{padding:64px 0}
+.sv .w>.lab,.sv .lab{color:var(--r)}
+.sv-who{list-style:none;max-width:760px}
+.sv-who li{padding:16px 0 16px 34px;border-top:1px solid #2b362e26;position:relative}
+.sv-who li:last-child{border-bottom:1px solid #2b362e26}
+.sv-who li:before{content:"";position:absolute;left:4px;top:27px;width:10px;height:10px;border-radius:50%;background:var(--r)}
+.sv .steps p{max-width:340px}
+.sv-get{display:grid;grid-template-columns:1fr 1fr;gap:0 50px;list-style:none}
+.sv-get li{padding:14px 0;border-top:1px solid #2b362e26}
+.sv-get b{display:block;font:500 22px 'Playfair Display',serif}
+.sv-get span{opacity:.82;font-size:17px}
+.sv-price{list-style:none;max-width:820px}
+.sv-price li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid #2b362e33}
+.sv-price li:last-child{border-bottom:1px solid #2b362e33}
+.sv-price b{font-weight:600}
+.sv-price span{display:block;font-size:16px;opacity:.8}
+.sv-price em{font-style:normal;font-weight:600;white-space:nowrap}
+.sv-price a{color:var(--r)}
+.sv-note{max-width:820px;margin-top:16px;font-size:16px;opacity:.85}
+.sv-ex{background:#fff;padding:34px 36px;max-width:820px}
+.sv-ex blockquote{font:italic 500 clamp(22px,2.6vw,29px)/1.3 'Playfair Display',serif;margin-bottom:14px}
+.sv-ex p{font-size:16px}
+.sv-ex a{color:var(--r)}
+.sv-tiles{grid-template-columns:repeat(4,1fr)}
+.sv-tiles.t3{grid-template-columns:repeat(3,1fr)}
+.sv-faq{max-width:820px}
+.sv-faq details p{padding:0 0 18px;max-width:680px}
+.sv-faq details p a{color:var(--r)}
+.sv-more{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:16px}
+.sv-more a{color:var(--g)}
+@media(max-width:820px){.sv-get{grid-template-columns:1fr}.sv-tiles,.sv-tiles.t3{grid-template-columns:1fr 1fr}.sv-hero .ban{min-height:0}.sv-hero .vis{min-height:300px}.sv{padding:46px 0}.sv-ex{padding:26px 22px}}
