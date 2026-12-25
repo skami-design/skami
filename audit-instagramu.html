@@ -234,13 +234,27 @@ footer a:hover{color:var(--mint)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="nav.css">
+<style>
+/* Sladění s novým webem: covery, malinová, ostré hrany */
+.btn{background:#b85585!important;color:#fff!important;border-radius:0!important;box-shadow:0 0 22px #b8558566}
+.btn:hover{background:#c9669a!important}
+.ghost{border-radius:0!important}
+.ghost:hover{border-color:#e58db9!important}
+.hero .label{align-self:flex-start;background:#b85585;color:#fff;padding:8px 12px;box-shadow:0 0 18px #b8558588}
+.hero{background:linear-gradient(175deg,#1d2b22,#101812)}
+.hero-visual{min-height:30rem;align-items:flex-end}
+.hv1{background:radial-gradient(circle,#b85585aa,#b8558522 50%,transparent 70%)!important;width:26rem!important;height:26rem!important;right:-3rem!important;top:2rem!important;filter:blur(4px)}
+.hv2{display:none}
+.hero-visual .hv-ph{position:absolute;left:0;bottom:1rem;width:min(52%,14rem)!important;transform:rotate(-8deg);filter:drop-shadow(0 0 24px #b85585aa);z-index:2}
+.hero-visual .hv-me{position:relative;width:auto!important;height:30rem;margin-left:auto;margin-right:-2rem;transform:scaleX(-1);filter:drop-shadow(0 0 18px #000a);z-index:1}
+.facts b{color:#e58db9!important}
+[class*="pack"],[class*="card"],[class*="price"]{border-radius:0!important}
+@media(max-width:760px){.hero-visual{min-height:22rem}.hero-visual .hv-me{height:22rem}}
+</style>
 </head>
-<body>
+<body><div class="sk-h"><div class="sk-w"><a href="index.html"><img src="logo.png" alt="SKAMI Design"></a><nav><a href="index.html#kde-jsi">Služby a ceny</a><a href="projekty.html">Projekty</a><a href="clanky.html">Články</a><a href="o-mne.html">O mně</a><a class="sk-btn" href="index.html#schuzka">Napiš mi</a></nav></div></div>
 
-<div class="wrap top">
-  <a class="logo" href="https://www.skami.cz/">Skami Design</a>
-  <a class="back" href="https://www.skami.cz/">← Zpět na web</a>
-</div>
 
 <!-- HERO -->
 <header class="hero">
@@ -263,7 +277,7 @@ footer a:hover{color:var(--mint)}
     <div class="hero-visual">
       <span class="circle hv1" aria-hidden="true"></span>
       <span class="circle hv2" aria-hidden="true"></span>
-      <img src="audit-instagramu-telefon.png" alt="Ukázka instagramového profilu v telefonu" width="880" height="1616">
+      <img class="hv-ph" src="audit-instagramu-telefon.png" alt="Ukázka instagramového profilu v telefonu" width="880" height="1616"><img class="hv-me" src="miska-vyrez.png" alt="Miška Skalková">
     </div>
   </div>
 </header>
@@ -593,12 +607,7 @@ footer a:hover{color:var(--mint)}
   </div>
 </section>
 
-<footer>
-  <div class="wrap row">
-    <span>© 2026 SKAMI Design · Michaela Skalková · IČO 24108073</span>
-    <span class="row" style="gap:1.25rem"><a href="https://www.skami.cz/">skami.cz</a><a href="vop.html">Obchodní podmínky</a><a href="gdpr.html">GDPR</a></span>
-  </div>
-</footer>
+<div class="sk-f"><div class="sk-w"><span>© 2026 SKAMI Design · Michaela Skalková · IČO 24108073</span><span><a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a> · <a href="vop.html">Obchodní podmínky</a> · <a href="gdpr.html">GDPR</a></span></div></div>
 
 <script>
 // Tlačítko u balíčku předvybere balíček ve formuláři

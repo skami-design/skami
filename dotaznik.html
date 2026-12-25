@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dotazník před konzultací | Skami Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#d5f0de;color:#16211a;font:17px/1.5 'Source Sans 3',sans-serif}
+main{max-width:640px;margin:auto;padding:32px 18px 48px}
+h1{font:600 34px/1.15 'Playfair Display',serif;margin:0 0 10px}
+h2{font:italic 500 23px 'Playfair Display',serif;margin:34px 0 6px;border-bottom:2px solid #c0a0a5;padding-bottom:4px}
+label{display:block;font-weight:600;margin:18px 0 6px}
+textarea,input,select{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #9fd4b0;border-radius:10px;padding:12px}
+textarea{min-height:96px;resize:none;overflow:hidden}
+textarea:focus,input:focus{outline:2px solid #2b362e}
+button{width:100%;margin-top:30px;padding:16px;font:600 18px 'Source Sans 3',sans-serif;background:#16211a;color:#fff;border:0;border-radius:40px;cursor:pointer}
+p.n{font-size:15px;color:#2b362e}
+</style>
+<link rel="stylesheet" href="nav.css">
+</head>
+<body><div class="sk-h"><div class="sk-w"><a href="index.html"><img src="logo.png" alt="SKAMI Design"></a><nav><a href="index.html#kde-jsi">Služby a ceny</a><a href="projekty.html">Projekty</a><a href="clanky.html">Články</a><a href="o-mne.html">O mně</a><a class="sk-btn" href="index.html#schuzka">Napiš mi</a></nav></div></div>
+<main>
+<h1 id="h"></h1>
+<p id="intro"></p>
+<form id="f"></form>
+<button type="button" id="b">Uložit jako PDF</button>
+<p class="n" id="s">Odpovědi se průběžně ukládají v tomhle prohlížeči. Hotové PDF mi pošli zpátky. Když se nestáhne, otevři stránku v Chrome nebo Safari.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ===== PRO NOVÝ DOTAZNÍK UPRAV JEN TUHLE ČÁST ===== */
+const DOTAZNIK = {
+  id: "mentoring-sluzby",            // u každého dotazníku jiné
+  nazev: "Než začneme",
+  uvod: "Piš klidně po svém a tak dlouho, jak chceš. Nic tu není špatně. Když něco nevíš, napiš, že nevíš.",
+  soubor: "dotaznik",
+  casti: [
+    ["O tobě", ["Co teď děláš a jak vypadá tvůj běžný týden?", "Proč chceš pomáhat ženám ve službách s weby a online prezentací?"]],
+    ["Co už umíš", ["Jaké máš zkušenosti s weby, grafikou a sítěmi? Co už jsi sama vytvořila?", "V čem si věříš a co ti naopak dělá největší starost?"]],
+    ["Na kolik si věříš (1 = vůbec, 10 = zvládám s přehledem)", [{s:"Strategie a vlastní značka"}, {s:"Instagramové příspěvky"}, {s:"Stories"}, {s:"Reels"}, {s:"Obsahový plán"}, {s:"Psaní textů"}, {s:"Focení"}, {s:"Canva nebo jiná grafika"}, {s:"Tvorba webů"}, {s:"Práce s AI"}, "S jakými nástroji a aplikacemi už pracuješ a na co je používáš?"]],
+    ["Kam chceš dojít", ["Komu konkrétně chceš pomáhat?", "Co bys chtěla za půl roku nabízet?", "Co by se muselo stát, abys řekla, že se ti to povedlo?"]],
+    ["Tvoje značka dnes", ["Co už ke své značce máš (logo, barvy, ceník, grafiku, web)? Pošli sem i odkazy.", "Kdo ti web a grafiku dělal? Co se ti na nich líbí a co bys změnila?", "Jak k tobě dnes chodí zákaznice?"]],
+    ["Tvůj nový směr", ["Jak si ho představuješ vedle toho, co děláš teď? Pod stejným jménem a profilem, nebo zvlášť?", "Jak bys chtěla, aby na tebe nový směr působil? Co se ti líbí u jiných?"]],
+    ["Možnosti", ["Kolik času týdně tomu reálně dáš?", "Kolik chceš do svého vzdělání investovat?", "Co ode mě čekáš?", "Chceš ještě něco dodat?"]]
+  ]
+};
+/* ===== DÁL UŽ NIC NEMĚŇ ===== */
+const $=i=>document.getElementById(i), D=DOTAZNIK, KEY="dotaznik-"+D.id;
+let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+$("h").textContent=D.nazev; $("intro").textContent=D.uvod; document.title=D.nazev+" | Skami Design";
+const qs=[["Jméno",null]]; D.casti.forEach(([t,a])=>a.forEach(q=>qs.push([q,t])));
+let last=null;
+qs.forEach((item,i)=>{
+  const t=item[1], sc=typeof item[0]==="object", q=sc?item[0].s:item[0]; item[0]=q;
+  if(t&&t!==last){const h=document.createElement("h2");h.textContent=t;$("f").append(h);last=t}
+  const l=document.createElement("label");l.textContent=q;l.htmlFor="q"+i;
+  const x=document.createElement(sc?"select":i?"textarea":"input");x.id="q"+i;
+  if(sc)["","1","2","3","4","5","6","7","8","9","10"].forEach(v=>x.add(new Option(v||"vyber",v)));x.value=saved[q]||"";
+  const grow=()=>{if(x.tagName==="TEXTAREA"){x.style.height="auto";x.style.height=x.scrollHeight+2+"px"}};
+  x.oninput=()=>{grow();saved[q]=x.value;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+  $("f").append(l,x);grow();
+});
+$("f").onsubmit=e=>e.preventDefault();
+
+async function makePDF(){
+  try{await Promise.all(["600 40px 'Playfair Display'","italic 500 30px 'Playfair Display'","400 22px 'Source Sans 3'","600 22px 'Source Sans 3'"].map(f=>document.fonts.load(f,"ěščřžů")))}catch(e){}
+  const W=1240,H=1754,M=110,pages=[];let c,g,y;
+  const page=()=>{c=document.createElement("canvas");c.width=W;c.height=H;g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#9fd4b0";g.fillRect(0,0,W,24);pages.push(c);y=M+30};
+  const write=(text,font,color,lh,gap)=>{
+    g.font=font; const lines=[];
+    String(text).split("\n").forEach(p=>{let line="";p.split(" ").forEach(w=>{
+      const test=line?line+" "+w:w;
+      if(g.measureText(test).width<=W-2*M){line=test;return}
+      if(line)lines.push(line); line="";
+      for(const ch of w){if(g.measureText(line+ch).width>W-2*M){lines.push(line);line=""}line+=ch}
+    });lines.push(line)});
+    lines.forEach(s=>{if(y+lh>H-M){page()}g.font=font;g.fillStyle=color;g.fillText(s,M,y+lh*.75);y+=lh});
+    y+=gap;
+  };
+  page();
+  write(D.nazev,"600 56px 'Playfair Display',serif","#16211a",72,10);
+  write("Skami Design · "+new Date().toLocaleDateString("cs-CZ"),"400 26px 'Source Sans 3',sans-serif","#2b362e",36,30);
+  let sec=null;
+  qs.forEach(([q,t],i)=>{
+    if(t&&t!==sec){if(y>H-M-260)page();y+=20;write(t,"italic 500 38px 'Playfair Display',serif","#16211a",52,14);sec=t}
+    if(y>H-M-140)page();
+    write(q,"600 29px 'Source Sans 3',sans-serif","#16211a",40,6);
+    write($("q"+i).value.trim()||"(bez odpovědi)","400 29px 'Source Sans 3',sans-serif","#2b362e",42,30);
+  });
+  const pdf=new jspdf.jsPDF({unit:"mm",format:"a4"});
+  pages.forEach((p,i)=>{if(i)pdf.addPage();pdf.addImage(p.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297)});
+  const n=$("q0").value.trim().replace(/[^\p{L}\p{N} _-]/gu,"");
+  pdf.save(D.soubor+(n?" "+n:"")+".pdf");
+}
+$("b").onclick=async()=>{
+  if(!window.jspdf){window.print();return}
+  $("b").disabled=true;
+  try{await makePDF();$("s").textContent="Hotovo, PDF najdeš ve stažených souborech. Teď mi ho prosím pošli."}
+  catch(e){$("s").textContent="PDF se nepodařilo uložit. Zkus stránku otevřít v Chrome nebo Safari."}
+  $("b").disabled=false;
+};
+</script>
+<div class="sk-f"><div class="sk-w"><span>© 2026 SKAMI Design · Michaela Skalková · IČO 24108073</span><span><a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a> · <a href="vop.html">Obchodní podmínky</a> · <a href="gdpr.html">GDPR</a></span></div></div></body>
+</html>
