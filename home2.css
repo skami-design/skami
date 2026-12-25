@@ -179,3 +179,10 @@
 .pc .pp{padding-top:12px}.pc .pa{padding-bottom:14px}
 @media(max-width:640px){.vis{height:46%!important}.pr-ph{height:62%}.pr-web{width:46%}.pr-card{width:24%}.pc p{max-width:58%}}
 @media(max-width:640px){.pr-ph{height:44%}.vis{height:44%!important}.bars{height:44%}}
+.pc.zz{background:radial-gradient(120% 70% at 50% 100%,#b8558566,transparent 60%),linear-gradient(170deg,#4a2342,#1f0d1c)}
+.zz-logo{position:absolute;left:26px;top:2%;width:46%;filter:brightness(0) invert(1);z-index:2}
+.vy{position:absolute;left:26px;z-index:2;font:700 14px/1 'Source Sans 3',sans-serif;padding:9px 12px;background:#d5f0de;color:#16211a;box-shadow:0 0 16px #9fd4b077}
+.vy.v1{top:30%;transform:rotate(-4deg)}.vy.v2{top:46%;left:40px;background:#b85585;color:#fff;box-shadow:0 0 16px #e58db999;transform:rotate(3deg)}.vy.v3{top:62%;transform:rotate(-2deg)}
+.pc.zz .pp b{font-family:'Playfair Display',serif;font-size:22px}
+@media(max-width:640px){.zz-logo{width:40%}.vy{font-size:12px}}
+.vy.v1{top:auto;bottom:46%}.vy.v2{top:auto;bottom:30%}.vy.v3{top:auto;bottom:14%}
