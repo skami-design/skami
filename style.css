@@ -136,7 +136,8 @@ main{overflow-x:clip}
 .pj-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pj-tags li{border:1px solid #2b362e40;padding:4px 14px;font-size:15px;border-radius:0}
 
 /* Tmavé menu (jako v návrhu úvodní strany) */
-header{background:#16211a;border-bottom:1px solid #b8558555}
+header{background:#16211a;border-bottom:0}
+header .w{justify-content:flex-start;gap:34px}header nav{flex:1;gap:28px}header nav .btn{margin-left:auto}
 header img{filter:brightness(0) invert(1)}
 header nav a:not(.btn){color:#e9efe9;transition:color .2s}
 header nav a:not(.btn):hover,header nav a:not(.btn):focus-visible{color:#e58db9}
