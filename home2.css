@@ -122,3 +122,25 @@
 .pc .pa{margin:0 -20px;padding:0 20px 14px;background:#0c120e;text-align:left;color:#e58db9;font-size:14px;font-weight:700}
 .pc.hl .pa,.pc:hover .pa{background:#0c120e;color:#fff}
 .pc .pp{white-space:nowrap}
+/* === Covery s fotkou (styl Strendem) === */
+.pc{min-height:600px}
+.pc h3{font:800 clamp(27px,2.3vw,34px)/1.02 'Playfair Display',serif;text-transform:none}
+.vis{position:relative;margin:auto -20px 0;height:300px;z-index:1;pointer-events:none}
+.vis:before{content:"";position:absolute;left:50%;bottom:0;width:260px;height:260px;transform:translateX(-30%);border-radius:50%;background:radial-gradient(circle,#b85585aa,#b8558522 50%,transparent 70%)}
+.me2{position:absolute;bottom:0;right:-14px;height:290px;width:auto;max-width:none;filter:drop-shadow(0 0 18px #000a)}
+.me2.fl{transform:scaleX(-1)}
+.me2.big{height:310px;right:50%;margin-right:-130px}
+.bars{position:absolute;left:18px;bottom:16px;display:flex;align-items:flex-end;gap:6px;height:170px;z-index:2}
+.bars i{width:14px;background:linear-gradient(#ff9fd0,#b85585);box-shadow:0 0 16px #e58db9cc}
+.bars i:nth-child(1){height:30%}.bars i:nth-child(2){height:45%}.bars i:nth-child(3){height:58%}.bars i:nth-child(4){height:76%}.bars i:nth-child(5){height:100%}
+.pr-ph{position:absolute;left:12px;bottom:18px;height:210px;width:auto;transform:rotate(-8deg);filter:drop-shadow(0 0 20px #b85585aa);z-index:2}
+.pr-web{position:absolute;left:12px;bottom:30px;width:150px;transform:rotate(-6deg);background:#0c120e;border:1.5px solid #e58db9;box-shadow:0 0 22px #b85585aa;z-index:2;overflow:hidden}
+.pr-web b{display:block;height:10px;background:#1d2b22;border-bottom:1px solid #e58db966}
+.pr-web img{display:block;width:100%;height:110px;object-fit:cover;object-position:left top}
+.pr-card{position:absolute;left:14px;bottom:24px;width:110px;height:180px;object-fit:cover;object-position:top;transform:rotate(-7deg);border:1.5px solid #e58db9;box-shadow:0 0 22px #b85585aa;z-index:2}
+.bub{position:absolute;z-index:2;background:#b85585;color:#fff;font:700 13px/1.2 'Source Sans 3',sans-serif;padding:8px 11px;box-shadow:0 0 18px #b85585aa}
+.bub.b1{left:16px;top:40px;transform:rotate(-5deg)}
+.bub.b2{right:12px;top:96px;background:#d5f0de;color:#16211a;box-shadow:0 0 18px #9fd4b088;transform:rotate(4deg)}
+.pc .pp{position:relative;z-index:3}
+.pc:after{display:none}
+.bub.b2{top:190px;right:8px}.bub.b1{top:60px}
