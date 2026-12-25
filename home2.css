@@ -104,3 +104,5 @@
 .dl-c .btn{background:#b85585;border-color:#b85585;color:#fff}
 .dl-c h3{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
 .dl-c .dl-logo{margin:30px 0 22px;height:104px}
+.pc .pn{left:20px;right:auto;top:20px;font-size:14px;color:#e58db9;font-weight:700;letter-spacing:.16em}
+.pc .pi{margin-top:36px}
