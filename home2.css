@@ -72,3 +72,35 @@
 .pq p{font:500 clamp(26px,3.4vw,40px)/1.25 'Playfair Display',serif;color:var(--g);margin:0}
 .pq p em{color:var(--r)}
 .pq footer{display:block;margin-top:18px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#3f7f5c;padding:0;background:none;border:0}
+/* === Plakátové cover karty (jednotný styl) === */
+.svc{gap:16px;align-items:stretch}
+.pc{position:relative;display:flex;flex-direction:column;min-height:470px;padding:22px 20px 20px;overflow:hidden;text-decoration:none;color:#fff;background:radial-gradient(120% 70% at 50% 100%,#b8558533,transparent 60%),linear-gradient(170deg,#243229,#121b15);border:1px solid #ffffff1c;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pc:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid #9fd4b02e;right:-120px;top:70px;pointer-events:none}
+.pc:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid #e58db933;left:-90px;bottom:90px;pointer-events:none}
+.pc:hover{transform:translateY(-5px);border-color:#e58db9;box-shadow:0 0 38px #b8558577}
+.pc.hl{border-color:#b85585;box-shadow:0 0 36px #b8558555}
+.pn{position:absolute;right:16px;top:12px;font:500 15px 'Source Sans 3',sans-serif;letter-spacing:.1em;color:#ffffff66}
+.tg,.dl-c .tg{align-self:flex-start;background:#b85585;color:#fff;font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 10px;box-shadow:0 0 18px #b8558588;position:relative;z-index:1}
+.pi{width:92px;height:92px;border-radius:50%;margin:30px 0 22px;display:flex;align-items:center;justify-content:center;color:#e58db9;background:#16211acc;border:1.5px solid #b85585;box-shadow:0 0 34px #b8558566,inset 0 0 24px #b8558526;position:relative;z-index:1}
+.pi svg{width:44px;height:44px}
+.pc h3{font:500 clamp(28px,2.4vw,35px)/1.08 'Playfair Display',serif;margin:0 0 12px;color:#fff;position:relative;z-index:1}
+.pc h3 em{color:#e58db9;font-style:italic}
+.pc p{font-size:16px;line-height:1.5;color:#b9c6bb;margin:0 0 auto;position:relative;z-index:1}
+.pp{margin-top:18px;font-weight:600;font-size:15px;position:relative;z-index:1}.pp b{color:#e58db9}
+.pa{margin-top:12px;background:#b85585;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:12px;position:relative;z-index:1}
+.pc.hl .pa,.pc:hover .pa{background:#c9669a}
+@media(max-width:1100px){.pc{min-height:450px}}
+/* projekty ve stejném stylu */
+.dl-c{position:relative;overflow:hidden;min-height:470px;padding:26px 30px 28px;background:radial-gradient(120% 70% at 50% 100%,#b8558533,transparent 60%),linear-gradient(170deg,#243229,#121b15)!important;color:#fff!important;border:1px solid #ffffff1c}
+.dl-c:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;border:1px solid #9fd4b02e;right:-140px;top:60px;pointer-events:none}
+.dl-c>*{position:relative;z-index:1}
+.dl-c .dl-logo{height:92px;margin:26px 0 20px}
+.dl-c h3{color:#fff}.dl-c h3 em{color:#e58db9!important}
+.dl-c .dl-i{color:#b9c6bb;font-size:17px}
+.dl-t{list-style:none;padding:0!important;margin:0 0 26px!important;display:flex;flex-wrap:wrap;gap:8px}
+.dl-t li{margin:0!important;border:1px solid #9fd4b066;color:#d5f0de;font-size:14px;padding:6px 12px;background:#16211a99}
+.dl-m{background:radial-gradient(120% 70% at 50% 100%,#b8558555,transparent 60%),linear-gradient(170deg,#4a2342,#241022)!important}
+.dl-m .dl-logo{filter:brightness(0) invert(1)}
+.dl-c .btn{background:#b85585;border-color:#b85585;color:#fff}
+.dl-c h3{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.dl-c .dl-logo{margin:30px 0 22px;height:104px}
