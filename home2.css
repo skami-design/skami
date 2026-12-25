@@ -106,3 +106,19 @@
 .dl-c .dl-logo{margin:30px 0 22px;height:104px}
 .pc .pn{left:20px;right:auto;top:20px;font-size:14px;color:#e58db9;font-weight:700;letter-spacing:.16em}
 .pc .pi{margin-top:36px}
+/* === Reklamní cover === */
+.pc{min-height:560px;padding:20px 20px 0;background:linear-gradient(175deg,#1d2b22 0%,#101812 100%)}
+.pc:before{width:360px;height:360px;right:-150px;top:auto;bottom:40px;border:0;background:radial-gradient(circle,#b8558588 0%,#b8558522 45%,transparent 70%);filter:blur(6px)}
+.pc:after{width:120%;height:46px;left:-10%;bottom:150px;border:0;border-radius:0;background:linear-gradient(90deg,transparent,#9fd4b033,transparent);transform:rotate(-14deg)}
+.pc .pn{left:auto;right:16px;top:16px;color:#ffffff55;font-size:34px;font-family:'Playfair Display',serif;font-weight:500;letter-spacing:0}
+.pc .tg{margin-top:2px}
+.pc h3{font-size:clamp(30px,2.6vw,38px);line-height:1.04;margin:26px 0 12px;color:#d5f0de}
+.pc h3 em{color:#e58db9}
+.pc p{font:600 12.5px/1.55 'Source Sans 3',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:0}
+.pc .pi{width:150px;height:150px;margin:auto auto 26px;box-shadow:0 0 60px #b85585aa,inset 0 0 34px #b8558540;border-width:2px;background:#101812d9}
+.pc .pi svg{width:72px;height:72px}
+.pc .pp{margin:0 -20px;padding:12px 20px 6px;background:#0c120e;border-top:1px solid #b8558588;text-align:left;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.pc .pp b{font-size:20px;color:#fff;letter-spacing:0}
+.pc .pa{margin:0 -20px;padding:0 20px 14px;background:#0c120e;text-align:left;color:#e58db9;font-size:14px;font-weight:700}
+.pc.hl .pa,.pc:hover .pa{background:#0c120e;color:#fff}
+.pc .pp{white-space:nowrap}
