@@ -53,3 +53,9 @@
 .guide-t h2 em{color:var(--r)}
 .guide-lead{max-width:460px;margin:0!important}
 @media(max-width:820px){.guide-t{padding:30px 22px 6px}}
+/* Jmenovka u fotky */
+.np{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;text-decoration:none;color:#fff;background:#16211acc;border:1px solid #b8558599;border-left:3px solid #b85585;padding:10px 20px 11px;box-shadow:0 0 28px #b8558540;backdrop-filter:blur(6px);white-space:nowrap;text-align:left}
+.np b{display:block;font:500 21px 'Playfair Display',serif;line-height:1.15}
+.np span{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#e58db9;font-weight:600;margin-top:2px}
+.np:hover{background:#b85585}.np:hover span{color:#fff}
+@media(max-width:820px){.np{bottom:12px;padding:8px 14px}.np b{font-size:17px}.np span{font-size:11px}}
