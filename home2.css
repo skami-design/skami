@@ -186,3 +186,7 @@
 .pc.zz .pp b{font-family:'Playfair Display',serif;font-size:22px}
 @media(max-width:640px){.zz-logo{width:40%}.vy{font-size:12px}}
 .vy.v1{top:auto;bottom:46%}.vy.v2{top:auto;bottom:30%}.vy.v3{top:auto;bottom:14%}
+.vis .ai{position:absolute;right:10px;bottom:8px;z-index:3;font:600 10px/1 'Source Sans 3',sans-serif;letter-spacing:.06em;color:#ffffffb0;background:#0c120e99;padding:4px 6px}
+.pc .me2[src^="ai-"]{right:-6px}
+.pc .me2[src="ai-weby.png"]{height:80%;right:-14px}
+.pc .me2[src="ai-identita.png"]{height:90%}
