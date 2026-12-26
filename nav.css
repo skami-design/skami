@@ -13,3 +13,7 @@
 .sk-f a{color:#e9efe9;text-decoration:none}.sk-f a:hover{color:#e58db9}
 .sk-h nav{position:static!important;background:none!important;padding:0!important;height:auto!important;border:0!important;box-shadow:none!important;width:auto!important;justify-content:flex-start!important}
 .sk-h img{margin:0!important}
+.sk-h nav .ig{margin-left:auto;display:flex;align-items:center;color:#e9efe9}
+.sk-h nav .ig:hover{color:#e58db9}
+.sk-h nav .ig+.sk-btn{margin-left:0}
+@media(max-width:820px){.sk-h nav a.ig{display:flex!important}}
