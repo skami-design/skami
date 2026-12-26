@@ -12,15 +12,15 @@
       if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Odesílám…'}
       st.textContent='';
       fetch('/api/odeslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
-        .then(function(r){return r.json().catch(function(){return{ok:false}})})
+        .then(function(r){return r.json().catch(function(k){return{ok:false,chyba:'http-'+r.status}})})
         .then(function(j){
-          if(!j.ok) throw 0;
+          if(!j.ok) throw (j.chyba||'neznamo');
           var ok=document.getElementById(f.dataset.diky||'');
           if(ok){ok.hidden=false;f.hidden=true;ok.scrollIntoView({block:'center',behavior:'smooth'})}
           else{f.outerHTML='<p class="f-diky"><b>Díky, zpráva dorazila. Ozvu se ti co nejdřív.</b></p>'}
         })
-        .catch(function(){
-          st.innerHTML='Zprávu se nepodařilo odeslat. Zkus to prosím znovu, nebo mi napiš na <a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a> či <a href="https://ig.me/m/skalkova.michaela" target="_blank" rel="noopener">do zpráv na Instagramu</a>.';
+        .catch(function(k){
+          st.innerHTML='Zprávu se nepodařilo odeslat. Zkus to prosím znovu, nebo mi napiš na <a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a> či <a href="https://ig.me/m/skalkova.michaela" target="_blank" rel="noopener">do zpráv na Instagramu</a>.<br><small style="opacity:.7">Kód chyby: '+String(k).replace(/[<>&]/g,'')+'</small>';
           if(b){b.disabled=false;b.textContent=b.dataset.t}
         });
     });

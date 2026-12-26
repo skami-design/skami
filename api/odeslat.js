@@ -21,6 +21,7 @@ const ciste = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u00
 const html = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '<br>');
 
 module.exports = async (req, res) => {
+  if (req.method === 'GET') return res.status(200).json({ funkce: 'běží', nastaveni: Boolean(process.env.SEZNAM_EMAIL && process.env.SEZNAM_APP_PASSWORD) });
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   let d = req.body || {};
   if (typeof d === 'string') { try { d = JSON.parse(d); } catch { d = {}; } }
@@ -59,7 +60,7 @@ module.exports = async (req, res) => {
     });
     return res.status(200).json({ ok: true });
   } catch (e) {
-    console.error('odeslani selhalo', e && e.message);
-    return res.status(502).json({ ok: false, chyba: 'odeslani' });
+    console.error('odeslani selhalo', e && e.code, e && e.message);
+    return res.status(502).json({ ok: false, chyba: 'odeslani-' + ((e && (e.responseCode || e.code)) || 'neznamo') });
   }
 };
