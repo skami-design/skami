@@ -1,88 +1,393 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
+<link rel="stylesheet" href="fonts.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ochrana osobních údajů — Rostu s Miškou</title>
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Jak SKAMI Design (Ing. Michaela Skalková) nakládá s osobními údaji na webu skami.cz.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.skami.cz/gdpr.html">
+<meta property="og:title" content="Ochrana osobních údajů — SKAMI Design">
+<meta property="og:url" content="https://www.skami.cz/gdpr.html">
+<meta property="og:type" content="website">
+<title>Ochrana osobních údajů — SKAMI Design</title>
 <style>
-  :root{
-    --ink:#16211a; --ink-soft:#2b362e; --mint:#9fd4b0; --mint-pale:#d5f0de;
-    --off:#fdfefd; --muted:#5c6a5f;
+  :root {
+    --ink: #16211A;
+    --pink: #C0A0A5;
+    --green: #2B362E;
+    --mint: #9FD4B0;
+    --mint-light: #D5F0DE;
+    --off: #FAF6F0;
+    --dark: #2B362E;
+    --white: #FFFFFF;
+    --text: #16211A;
+    --text-light: #5a5a5a;
   }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Source Sans 3',sans-serif;color:var(--ink);background:var(--off);line-height:1.7;font-size:16.5px;}
-  nav{background:rgba(253,254,253,.92);border-bottom:1px solid #e7efe9;}
-  nav .wrap{max-width:800px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;}
-  .brand{font-family:'Playfair Display',serif;font-weight:600;font-size:20px;color:var(--ink);text-decoration:none;}
-  .brand em{color:var(--mint);font-style:italic;}
-  nav a.back{color:var(--muted);text-decoration:none;font-size:15px;}
-  nav a.back:hover{color:var(--ink);}
-  main{max-width:800px;margin:0 auto;padding:56px 24px 80px;}
-  h1{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,40px);font-weight:600;margin-bottom:8px;}
-  .updated{color:var(--muted);font-size:14.5px;margin-bottom:36px;}
-  h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin:36px 0 12px;}
-  p{margin-bottom:14px;color:var(--ink-soft);}
-  ul{margin:0 0 14px 22px;color:var(--ink-soft);}
-  li{margin-bottom:6px;}
-  a{color:#4E7A60;}
-  .box{background:var(--mint-pale);border-radius:14px;padding:20px 24px;margin:24px 0;}
-  footer{border-top:1px solid #e7efe9;padding:28px 24px;text-align:center;color:var(--muted);font-size:14px;}
-  footer a{color:#4E7A60;text-decoration:none;}
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--text);
+    background: var(--white);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    padding: 0 40px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo img {
+    height: 44px;
+    width: auto;
+  }
+
+  .nav-back {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .nav-back:hover { color: var(--green); }
+
+  /* HERO */
+  .vop-hero {
+    background: var(--dark);
+    padding: 120px 40px 64px;
+    text-align: center;
+  }
+
+  .vop-hero-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mint);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .vop-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: white;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .vop-hero-meta {
+    font-size: 15px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+  }
+
+  /* CONTENT */
+  .vop-content {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 40px 96px;
+  }
+
+  .vop-section {
+    margin-bottom: 56px;
+  }
+
+  .vop-section-num {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--pink);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .vop-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .vop-section p {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .vop-section p:last-child { margin-bottom: 0; }
+
+  .vop-section strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Process steps */
+  .vop-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .vop-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 20px;
+    background: var(--off);
+    border-radius: 8px;
+  }
+
+  .vop-step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--pink);
+    flex-shrink: 0;
+    width: 28px;
+  }
+
+  .vop-step-content h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .vop-step-content p {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 0;
+  }
+
+  /* Table */
+  .vop-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 15px;
+  }
+
+  .vop-table th {
+    background: var(--dark);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  .vop-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    color: var(--text-light);
+    line-height: 1.6;
+    vertical-align: top;
+  }
+
+  .vop-table td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    width: 35%;
+  }
+
+  .vop-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .vop-table tr:nth-child(even) td {
+    background: var(--off);
+  }
+
+  /* Info box */
+  .vop-infobox {
+    background: var(--mint-light);
+    border-left: 3px solid var(--mint);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+
+  .vop-infobox p {
+    font-size: 15px;
+    color: var(--green);
+    margin-bottom: 0;
+  }
+
+  /* Footer */
+  .vop-footer-card {
+    background: var(--dark);
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-top: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .vop-footer-card img {
+    height: 40px;
+    width: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+  }
+
+  .vop-footer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .vop-footer-details span {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .vop-footer-details span strong {
+    color: white;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer img {
+    height: 32px;
+    width: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.6;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 20px; }
+    .vop-hero { padding: 100px 24px 48px; }
+    .vop-content { padding: 48px 24px 72px; }
+    .vop-footer-card { padding: 24px; }
+    footer { padding: 20px 24px; }
+  }
 </style>
+<link rel="stylesheet" href="nav.css">
 </head>
-<body>
+<body><div class="sk-h"><div class="sk-w"><a href="index.html"><img src="logo.png" alt="SKAMI Design"></a><nav><a href="index.html#kde-jsi">Služby a ceny</a><a href="projekty.html">Projekty</a><a href="clanky.html">Články</a><a href="o-mne.html">O mně</a><a class="sk-btn" href="index.html#schuzka">Napiš mi</a></nav></div></div>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="vyzvy.html">Rostu <em>s Miškou</em></a>
-    <a class="back" href="vyzvy.html">← zpět na výzvy</a>
-  </div>
-</nav>
 
-<main>
+
+<div class="vop-hero">
+  <span class="vop-hero-label">Právní dokumenty</span>
   <h1>Ochrana osobních údajů</h1>
-  <p class="updated">Zásady zpracování osobních údajů · platné od 16. 7. 2026</p>
+  <p class="vop-hero-meta">
+    Jak nakládám s údaji na webu skami.cz<br>
+    Platné od 1. 1. 2027
+  </p>
+</div>
 
-  <h2>Kdo vaše údaje zpracovává</h2>
-  <p>Správcem osobních údajů je <strong>Ing. Michaela Skalková</strong>, IČO 24108073, se sídlem Družstevní čtvrť 3126/15, 695 01 Hodonín, fyzická osoba zapsaná v živnostenském rejstříku (dále jen „správce"). Kontakt: <a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a>.</p>
+<div class="vop-content">
 
-  <h2>Jaké údaje zpracovávám a proč</h2>
-  <p>Při registraci do výzev programu Rostu s Miškou zpracovávám údaje, které mi vyplníte ve formuláři:</p>
-  <ul>
-    <li><strong>jméno, e-mail a instagramový profil</strong> — pro vyřízení registrace, komunikaci ohledně výzvy a zařazení do skupiny účastnic (plnění smlouvy),</li>
-    <li><strong>fakturační údaje</strong> (jméno/název, adresa, případně IČO) — pro vystavení dokladu (plnění zákonné povinnosti),</li>
-    <li><strong>odpovědi na nepovinné otázky</strong> (např. zájem o další výzvy, vzkaz) — pro plánování dalších kol (oprávněný zájem),</li>
-    <li><strong>e-mail pro zasílání novinek</strong> — pouze pokud jste k tomu daly souhlas; odhlásit se můžete kdykoliv v každém e-mailu nebo zprávou.</li>
-  </ul>
-
-  <h2>Jak dlouho údaje uchovávám</h2>
-  <ul>
-    <li>údaje k registraci a komunikaci — po dobu trvání výzvy a přiměřenou dobu poté (nejdéle 3 roky),</li>
-    <li>fakturační doklady — po dobu stanovenou zákonem (10 let),</li>
-    <li>údaje pro zasílání novinek — do odvolání souhlasu.</li>
-  </ul>
-
-  <h2>Kdo mi s zpracováním pomáhá</h2>
-  <p>Údaje zpracovávám sama a využívám k tomu prověřené nástroje (zpracovatele): Formspree (registrační formulář), Vercel (provoz webu), Ecomail (e-mailová komunikace), Fakturoid (fakturace) a Meta (komunikace přes Instagram a Facebook, pokud mě jimi kontaktujete). Údaje nepředávám nikomu dalšímu ani je neprodávám.</p>
-
-  <h2>Cookies</h2>
-  <p>Tento web používá pouze nezbytné technické cookies potřebné pro fungování formuláře. Nepoužívá analytické ani marketingové cookies — proto zde nenajdete cookie lištu. Pokud by se to v budoucnu změnilo, budete požádány o souhlas.</p>
-
-  <h2>Vaše práva</h2>
-  <p>Kdykoliv máte právo na přístup ke svým údajům, jejich opravu či výmaz, omezení zpracování, přenositelnost a právo vznést námitku. Stačí napsat na <a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a>. Pokud byste měly za to, že s údaji nenakládám správně, můžete se obrátit na Úřad pro ochranu osobních údajů (<a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a>).</p>
-
-  <div class="box">
-    <strong>Lidsky řečeno:</strong> vaše údaje potřebuji jen k tomu, abych vám mohla výzvu doručit a vystavit doklad. Nikomu je neprodávám, nespamuju a když řeknete „smažte mě", smažu vás.
+  <div class="vop-section">
+    <span class="vop-section-num">01</span>
+    <h2>Kdo tvoje údaje zpracovává</h2>
+    <p>Správkyní osobních údajů jsem já, <strong>Ing. Michaela Skalková</strong>, IČO 24108073, se sídlem Družstevní čtvrť 3126/15, 695 01 Hodonín, fyzická osoba zapsaná v živnostenském rejstříku. Podnikám pod značkou SKAMI Design.</p>
+    <p>Když budeš cokoli potřebovat, napiš mi na <a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a>.</p>
+    <div class="vop-infobox"><p>Výzvy Značka od základů mají vlastní web a vlastní zásady. Tady jde jen o web skami.cz a moje služby.</p></div>
   </div>
-</main>
 
-<footer>
-  © 2026 Michaela Skalková · Skami Design · <a href="vyzvy.html">Rostu s Miškou</a>
-</footer>
+  <div class="vop-section">
+    <span class="vop-section-num">02</span>
+    <h2>Jaké údaje zpracovávám a proč</h2>
+    <p><strong>Kontaktní formulář.</strong> Jméno, e-mail, název značky, tvoje zpráva a kdy máš čas na hovor. Potřebuju je, abych ti mohla odpovědět a domluvit se s tebou na spolupráci (jednání o smlouvě).</p>
+    <p><strong>Průvodce zdarma a Bio zdarma.</strong> E-mail, jméno, případně tvůj instagramový profil a odpovědi z formuláře. Použiju je, abych ti poslala průvodce nebo návrh bia. Pokud k tomu dáš souhlas, posílám ti i e-maily s tipy a novinkami. Odhlásit se můžeš kdykoli jedním kliknutím v každém e-mailu.</p>
+    <p><strong>Dotazník před konzultací.</strong> Dotazník vyplňuješ přímo v prohlížeči a nikam se automaticky neodesílá. Vytvoří PDF, které mi pošleš e-mailem sama. Odpovědi použiju jen k přípravě naší konzultace.</p>
+    <p><strong>Objednávky a fakturace.</strong> Jméno nebo název firmy, adresa, IČO a e-mail. Potřebuju je ke splnění zakázky a k vystavení faktury, kterou musím ze zákona archivovat.</p>
+    <p><strong>Komunikace na Instagramu a e-mailem.</strong> Když mi napíšeš, zpracovávám to, co mi pošleš, abych ti mohla odpovědět a domluvit se s tebou.</p>
+  </div>
+
+  <div class="vop-section">
+    <span class="vop-section-num">03</span>
+    <h2>Jak dlouho údaje uchovávám</h2>
+    <p>Poptávky, ze kterých nakonec spolupráce nebude, nejdéle 1 rok.</p>
+    <p>Údaje ze spolupráce po dobu zakázky a 3 roky poté, kdyby bylo potřeba něco dořešit.</p>
+    <p>Faktury a účetní doklady 10 let, protože to vyžaduje zákon.</p>
+    <p>E-mail pro zasílání tipů a novinek, dokud se neodhlásíš.</p>
+  </div>
+
+  <div class="vop-section">
+    <span class="vop-section-num">04</span>
+    <h2>Kdo mi se zpracováním pomáhá</h2>
+    <p>Údaje zpracovávám sama a používám k tomu prověřené nástroje (zpracovatele):</p>
+    <p><strong>Formspree</strong> pro kontaktní formulář, <strong>Ecomail</strong> pro e-maily a formuláře na průvodce a bio, <strong>Vercel</strong> pro provoz webu, <strong>Fakturoid</strong> pro fakturaci, <strong>Seznam.cz</strong> pro e-mailovou schránku a <strong>Meta</strong> (Instagram, Facebook), pokud mě kontaktuješ přes ně.</p>
+    <p>Některé z těchto služeb sídlí mimo EU (v USA). Údaje se tam předávají jen na základě záruk, které GDPR vyžaduje, například standardních smluvních doložek.</p>
+    <p>Nikomu dalšímu tvoje údaje nepředávám a nikdy je neprodávám.</p>
+  </div>
+
+  <div class="vop-section">
+    <span class="vop-section-num">05</span>
+    <h2>Cookies</h2>
+    <p>Web používá jen technické cookies, které jsou nutné, aby fungovaly formuláře. Nepoužívám analytické ani reklamní cookies, proto tu nenajdeš cookie lištu. Písma mám nahraná přímo na webu, takže se při načtení stránky nic neposílá Googlu.</p>
+    <p>Kdyby se to v budoucnu změnilo, zeptám se tě nejdřív na souhlas.</p>
+  </div>
+
+  <div class="vop-section">
+    <span class="vop-section-num">06</span>
+    <h2>Tvoje práva</h2>
+    <p>Kdykoli můžeš požádat o přístup ke svým údajům, jejich opravu nebo výmaz, omezení zpracování a přenesení údajů. Můžeš také vznést námitku proti zpracování a kdykoli odvolat souhlas. Stačí napsat na <a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a>.</p>
+    <p>Pokud si myslíš, že s údaji nezacházím správně, můžeš se obrátit na Úřad pro ochranu osobních údajů (<a href="https://uoou.gov.cz" target="_blank" rel="noopener">uoou.gov.cz</a>).</p>
+    <div class="vop-infobox"><p>Lidsky řečeno: tvoje údaje potřebuju jen k tomu, abych ti mohla odpovědět, poslat, co sis vyžádala, a vystavit fakturu. Nikomu je neprodávám a když napíšeš „smaž mě“, smažu tě.</p></div>
+  </div>
+
+</div>
+
+<div class="vop-footer-card">
+    <img src="logo.png" alt="SKAMI Design">
+    <div class="vop-footer-details">
+      <span><strong>Ing. Michaela Skalková</strong></span>
+      <span>Družstevní čtvrť 3126/15, 695 01, Hodonín</span>
+      <span>IČO: 24108073 | Neplátce DPH</span>
+      <span><a href="mailto:ska-mi@seznam.cz" style="color: var(--mint); text-decoration: none;">ska-mi@seznam.cz</a></span>
+    </div>
+  </div>
+
+</div>
+
+<div class="sk-f"><div class="sk-w"><span>© 2026 SKAMI Design · Ing. Michaela Skalková · IČO 24108073 · Družstevní čtvrť 3126/15, 695 01 Hodonín · zapsaná v živnostenském rejstříku · neplátce DPH</span><span><a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a> · <a href="vop.html">Obchodní podmínky</a> · <a href="gdpr.html">GDPR</a></span></div></div>
 
 </body>
 </html>
