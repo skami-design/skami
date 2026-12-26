@@ -63,13 +63,12 @@ new MutationObserver(clean).observe(box,{childList:true,subtree:true});clean()})
 </script>
     </div></div></div></section>
 <section class="mintc" id="schuzka"><div class="w narrow"><span id="kontakt"></span><h2>Pověz mi o své <em>značce.</em></h2><p>Napiš, co tě trápí a kdy máš čas na hovor. Ozvu se ti.</p>
-<form action="https://formspree.io/f/xrevpzbb" method="POST"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="_next" value="https://skami.cz?odeslano=1"><input name="jmeno" placeholder="Tvoje jméno" aria-label="Tvoje jméno" required><input type="email" name="email" placeholder="Tvůj e-mail" aria-label="Tvůj e-mail" required><input name="znacka" placeholder="Tvoje značka (nepovinné)" aria-label="Tvoje značka"><textarea name="zprava" rows="4" placeholder="Co tě trápí, s čím máš problém?" aria-label="Co tě trápí" required></textarea><input name="cas" placeholder="Kdy máš čas na hovor?" aria-label="Kdy máš čas"><label style="font-size:15px"><input type="checkbox" required style="width:auto;margin-right:8px">Souhlasím se zpracováním údajů podle <a href="gdpr.html">zásad GDPR</a>.</label><button class="btn">Odeslat zprávu →</button></form>
+<form data-odeslat="kontakt" method="POST"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input name="jmeno" placeholder="Tvoje jméno" aria-label="Tvoje jméno" required><input type="email" name="email" placeholder="Tvůj e-mail" aria-label="Tvůj e-mail" required><input name="znacka" placeholder="Tvoje značka (nepovinné)" aria-label="Tvoje značka"><textarea name="zprava" rows="4" placeholder="Co tě trápí, s čím máš problém?" aria-label="Co tě trápí" required></textarea><input name="cas" placeholder="Kdy máš čas na hovor?" aria-label="Kdy máš čas"><label style="font-size:15px"><input type="checkbox" required style="width:auto;margin-right:8px">Souhlasím se zpracováním údajů podle <a href="gdpr.html">zásad GDPR</a>.</label><button class="btn">Odeslat zprávu →</button></form>
 <p style="margin-top:20px">Radši přes Instagram? <a href="https://ig.me/m/skalkova.michaela">Napiš mi do zpráv</a>.</p></div></section>
 </main>
 <footer><div class="w"><span>© 2026 SKAMI Design · Ing. Michaela Skalková · IČO 24108073 · Družstevní čtvrť 3126/15, 695 01 Hodonín · zapsaná v živnostenském rejstříku · neplátce DPH</span><span><a href="https://www.instagram.com/skalkova.michaela/" target="_blank" rel="noopener">Instagram @skalkova.michaela</a> · <a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a> · <a href="vop.html">Obchodní podmínky</a> · <a href="gdpr.html">GDPR</a></span></div></footer>
 <script>
 ({"#sluzby":"#kde-jsi","#proces":"#proces","#reference":"#prace","#kontakt":"#schuzka"})[location.hash]&&(location.hash=({"#sluzby":"#kde-jsi","#reference":"#prace","#kontakt":"#schuzka"})[location.hash]||location.hash);
-if(location.search.includes('odeslano')){document.querySelector('#schuzka form').outerHTML='<p style="margin-top:24px"><b>Díky, zpráva dorazila. Ozvu se ti.</b></p>';location.hash='schuzka'}
 document.querySelectorAll('a[href="#kde-jsi"]').forEach(a=>a.onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true))
 
 </script>
@@ -93,4 +92,5 @@ if(best!==act&&bk>.6){act=best;ics.forEach(function(el,i){el.classList.toggle('a
 if(!rm||!draw.once){draw.once=1;requestAnimationFrame(draw)}}
 requestAnimationFrame(draw)})();
 </script>
+<script src="js/formular.js" defer></script>
 </body></html>

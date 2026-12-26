@@ -583,9 +583,7 @@ footer a:hover{color:var(--mint)}
         <h2>Chci <em>profil, který prodává</em></h2>
         <p class="muted">Vyplň pár údajů a já se ti ozvu s podklady k platbě. Nebo mi rovnou <a href="https://ig.me/m/skalkova.michaela" target="_blank" rel="noopener">napiš do zpráv na Instagramu</a>.</p>
       </div>
-      <form action="https://formspree.io/f/xrevpzbb" method="POST" id="orderForm"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <input type="hidden" name="_subject" value="Objednávka: Audit Instagramu (Profil, který prodává)">
-        <input type="hidden" name="_next" value="https://www.skami.cz/audit-instagramu.html?odeslano=1#objednat">
+      <form data-odeslat="audit" data-diky="thanks" method="POST" id="orderForm"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="f2">
           <label class="f">Jméno<input type="text" name="jmeno" autocomplete="name" required></label>
           <label class="f">E-mail<input type="email" name="email" autocomplete="email" required></label>
@@ -621,5 +619,6 @@ if(new URLSearchParams(location.search).get('odeslano')==='1'){
   document.getElementById('orderForm').hidden=true;
 }
 </script>
+<script src="js/formular.js" defer></script>
 </body>
 </html>
