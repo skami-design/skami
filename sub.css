@@ -1,0 +1,35 @@
+/* Podstránky sladěné s úvodem */
+.sv-hero2{position:relative;overflow:hidden;background:linear-gradient(175deg,#1d2b22,#101812);color:#fff;padding:0!important}
+.sv-hero2 .g1{position:absolute;width:560px;height:560px;right:4%;top:-60px;border-radius:50%;background:radial-gradient(circle,#b8558577,#b8558518 50%,transparent 70%)}
+.sv-hero2 .g2{position:absolute;width:420px;height:420px;left:-160px;bottom:-200px;border-radius:50%;border:1px solid #9fd4b02e}
+.sh-w{position:relative;max-width:1140px;margin:auto;padding:0 22px;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:end;min-height:520px}
+.sh-t{padding:70px 0 80px;align-self:center}
+.sv-hero2 .tg{display:inline-block;background:#b85585;color:#fff;font:700 12px/1 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;box-shadow:0 0 18px #b8558588;margin:0 0 22px}
+.sv-hero2 h1{font:600 clamp(40px,5vw,62px)/1.05 'Playfair Display',serif;color:#d5f0de;margin:0 0 18px}
+.sv-hero2 h1 em{color:#e58db9;font-style:italic}
+.sv-hero2 .sub{color:#c9d5cb;font-size:18px;max-width:520px;margin:0 0 28px}
+.sv-hero2 .btns{display:flex;gap:12px;flex-wrap:wrap}
+.sv-hero2 .btn{background:#b85585;border-color:#b85585;color:#fff;box-shadow:0 0 22px #b8558566}
+.sv-hero2 .btn.o{background:transparent;border-color:#ffffff55;color:#fff;box-shadow:none}
+.sh-v{position:relative;height:500px}
+.sh-v .me2{position:absolute;bottom:0;right:0;height:100%;width:auto;max-width:none;filter:drop-shadow(0 0 22px #000a)}
+.sh-v .me2.fl{transform:scaleX(-1)}
+.sh-v .bars{position:absolute;left:0;bottom:40px;display:flex;align-items:flex-end;gap:10px;height:55%;z-index:2}
+.sh-v .bars i{width:26px;background:linear-gradient(#ff9fd0,#b85585);box-shadow:0 0 18px #e58db9cc}
+.sh-v .bars i:nth-child(1){height:30%}.sh-v .bars i:nth-child(2){height:45%}.sh-v .bars i:nth-child(3){height:58%}.sh-v .bars i:nth-child(4){height:76%}.sh-v .bars i:nth-child(5){height:100%}
+.sh-v .pr-ph{position:absolute;left:0;bottom:40px;height:62%;width:auto;transform:rotate(-8deg);filter:drop-shadow(0 0 24px #b85585aa);z-index:2}
+.sh-v .pr-web{position:absolute;left:0;bottom:60px;width:56%;transform:rotate(-6deg);background:#0c120e;border:1.5px solid #e58db9;box-shadow:0 0 26px #b85585aa;z-index:2;overflow:hidden}
+.sh-v .pr-web b{display:block;height:12px;background:#1d2b22;border-bottom:1px solid #e58db966}
+.sh-v .pr-web img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+.sh-v .pr-card{position:absolute;left:10px;bottom:50px;width:34%;aspect-ratio:9/15;object-fit:cover;object-position:top;transform:rotate(-7deg);border:1.5px solid #e58db9;box-shadow:0 0 26px #b85585aa;z-index:2}
+.sh-v .bub{position:absolute;z-index:2;background:#b85585;color:#fff;font:700 17px/1.2 'Source Sans 3',sans-serif;padding:11px 15px;box-shadow:0 0 18px #b85585aa}
+.sh-v .b1{left:0;bottom:56%;transform:rotate(-5deg)}
+.sh-v .b2{left:20px;bottom:30%;background:#d5f0de;color:#16211a;box-shadow:0 0 18px #9fd4b088;transform:rotate(4deg)}
+@media(max-width:860px){.sh-w{grid-template-columns:1fr;min-height:0}.sh-t{padding:50px 0 10px}.sh-v{height:360px}}
+/* tmavý nadpisový pruh: projekty, články, detail projektu */
+.crumb,.page-h{background:#16211a;box-shadow:0 0 0 100vmax #16211a;clip-path:inset(0 -100vmax);color:#fff}
+.crumb{padding-top:28px!important}.crumb a{color:#aab8ac;opacity:1}
+.page-h{padding-bottom:60px!important;margin-bottom:50px;position:relative}
+.page-h h1{color:#d5f0de}.page-h h1 em{color:#e58db9}
+.page-h p{color:#c9d5cb}.page-h .lab{color:#e58db9!important}
+.page-h .btn{box-shadow:0 0 22px #b8558566}
