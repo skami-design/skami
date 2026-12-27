@@ -148,3 +148,6 @@ header nav .ig:hover{color:#e58db9!important}
 header nav .ig+.btn{margin-left:0}
 @media(max-width:820px){header nav .ig{display:flex!important}}
 .f-stav{color:#b85585;font-size:15px;margin-top:10px}.f-stav a{color:inherit}.f-diky{margin-top:24px}
+/* Tmavá patička */
+body>footer{background:#16211a;color:#aab8ac;border-top:0}
+body>footer a{color:#e9efe9}body>footer a:hover{color:#e58db9}

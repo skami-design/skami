@@ -191,3 +191,17 @@
 .pc .me2[src="ai-weby.png"]{height:80%;right:-14px}
 .pc .me2[src="ai-identita.png"]{height:90%}
 .dk .dph{text-align:center;color:#aab8ac;margin-top:22px}
+/* Tmavý kontakt */
+#schuzka{background:linear-gradient(175deg,#1d2b22,#101812)!important;color:#e9efe9;position:relative;overflow:hidden}
+#schuzka:before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-160px;border-radius:50%;background:radial-gradient(circle,#b8558555,#b8558514 50%,transparent 70%);pointer-events:none}
+#schuzka:after{content:"";position:absolute;width:380px;height:380px;left:-160px;bottom:-200px;border-radius:50%;border:1px solid #9fd4b02e;pointer-events:none}
+#schuzka .w{position:relative;z-index:1}
+#schuzka h2{color:#d5f0de}#schuzka h2 em{color:#e58db9}
+#schuzka p{color:#c9d5cb}#schuzka a{color:#e58db9}
+#schuzka input:not([type=checkbox]),#schuzka textarea{background:#0f1712;border:1px solid #ffffff2e;color:#fff}
+#schuzka input::placeholder,#schuzka textarea::placeholder{color:#8c9b8f}
+#schuzka input:focus,#schuzka textarea:focus{outline:none;border-color:#e58db9;box-shadow:0 0 0 3px #b8558533}
+#schuzka label{color:#c9d5cb}
+#schuzka .btn{box-shadow:0 0 26px #b8558577}
+#schuzka .f-stav{color:#f0a9cb}
+#schuzka:after{background:none!important;border:1px solid #9fd4b03a!important;opacity:1!important}#schuzka:before{opacity:1!important}
