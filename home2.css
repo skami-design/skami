@@ -205,3 +205,11 @@
 #schuzka .btn{box-shadow:0 0 26px #b8558577}
 #schuzka .f-stav{color:#f0a9cb}
 #schuzka:after{background:none!important;border:1px solid #9fd4b03a!important;opacity:1!important}#schuzka:before{opacity:1!important}
+/* Mobil: grafika pod textem, karta roste podle obsahu */
+@media(max-width:640px){
+.pc{aspect-ratio:auto!important;padding:22px 22px 0}
+.pc h3{max-width:none}
+.pc p{max-width:none!important;font-size:13px}
+.vis{position:relative!important;left:auto;right:auto;bottom:auto!important;height:300px!important;margin:18px -22px 0!important}
+.pc .pp{margin:0 -22px;padding:14px 22px 6px}.pc .pa{margin:0 -22px;padding:0 22px 16px}
+}
