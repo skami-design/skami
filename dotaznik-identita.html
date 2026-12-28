@@ -51,6 +51,10 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px soli
 .chips button{text-align:left}
 .tip{margin-top:22px;padding:18px 20px;background:#d5f0de;border-left:5px solid #b85585}
 .tip b{font:italic 500 21px 'Playfair Display',serif;color:#8f3763}.tip p{margin:6px 0 0}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:12px;font-size:15px}
+.vs b:last-child{text-align:right}.vs span{display:flex;gap:9px;align-items:center}
+.vs i{width:11px;height:11px;border-radius:50%;background:#dfe5df}.vs i.on{width:19px;height:19px;background:#b85585}
+.pal{display:flex;align-items:center;margin-top:8px}.pal u{width:34px;height:34px;border:1px solid #0001}.pal u:last-of-type{margin-right:12px}
 .sum{background:#fff;border:1px solid #c9d6cc;padding:4px 20px 20px;margin-top:22px}
 .sum h3{font:italic 500 21px 'Playfair Display',serif;color:#b85585;margin:22px 0 4px}
 .sum p{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.sum p b{display:block;font-size:15px}
@@ -142,6 +146,8 @@ const hodnota=q=>{
 };
 const nazev=q=>q.t==="s"?`${q.a} × ${q.b}`:q.o;
 
+const vybranePalety=q=>q.v.filter(o=>(A[q.k]||[]).includes(o[0]));
+
 function otazka(q){
   if(q.t==="b"){
     const w=el("div","tip");w.id="tip";w.setAttribute("aria-live","polite");
@@ -184,7 +190,14 @@ function ukaz(n,posun){
   if(konec){
     const s=el("div","sum");
     KROKY.forEach(k=>{const r=k.q.filter(hodnota);if(!r.length)return;s.append(el("h3","",k.n.join(" ")));
-      r.forEach(q=>{const p=el("p");p.append(el("b","",nazev(q)),hodnota(q));s.append(p)})});
+      r.forEach(q=>{
+      if(q.t==="s"){const w=el("div","vs");w.setAttribute("role","img");w.setAttribute("aria-label",`${nazev(q)}: ${hodnota(q)}`);
+        const d=el("span");[1,2,3,4,5].forEach(i=>d.append(el("i",A[q.k]===i?"on":"")));
+        w.append(el("b","",q.a),d,el("b","",q.b));s.append(w);return}
+      const p=el("p");p.append(el("b","",nazev(q)));
+      if(q.k==="barvy")vybranePalety(q).forEach(o=>{const row=el("span","pal");o.slice(1).forEach(col=>{const u=el("u");u.style.background=col;row.append(u)});row.append(o[0]);p.append(row)});
+      else p.append(hodnota(q));
+      s.append(p)})});
     f.append(s);
   }else KROKY[n].q.forEach(q=>f.append(otazka(q)));
   $("prev").hidden=!n;$("next").hidden=konec;$("send").hidden=!konec;
@@ -215,7 +228,18 @@ async function udelejPDF(){
   write(`Dotazník Skami Design · ${hodnota({k:"jmeno"})} · ${new Date().toLocaleDateString("cs-CZ")}`,"400 25px 'Source Sans 3',sans-serif","#566357",36,24);
   KROKY.forEach(k=>{const r=k.q.filter(hodnota);if(!r.length)return;
     if(y>H-M-240)page();y+=18;write(k.n.join(" "),"italic 500 38px 'Playfair Display',serif","#b85585",52,12);
-    r.forEach(q=>{if(y>H-M-130)page();
+    r.forEach(q=>{
+      if(q.t==="s"){if(y+62>H-M)page();
+        g.font="700 26px 'Source Sans 3',sans-serif";g.fillStyle="#16211a";g.fillText(q.a,M,y+34);
+        g.textAlign="right";g.fillText(q.b,W-M,y+34);g.textAlign="left";
+        for(let i=1;i<=5;i++){g.beginPath();g.arc(W/2+(i-3)*62,y+25,A[q.k]===i?17:9,0,7);g.fillStyle=A[q.k]===i?"#b85585":"#dfe5df";g.fill()}
+        y+=62;return}
+      if(q.k==="barvy"){const pal=vybranePalety(q);if(y+110>H-M)page();
+        write(nazev(q),"700 26px 'Source Sans 3',sans-serif","#16211a",36,12);
+        pal.forEach(o=>{if(y+66>H-M)page();o.slice(1).forEach((col,n)=>{g.fillStyle=col;g.fillRect(M+n*66,y,66,54)});
+          g.font="400 29px 'Source Sans 3',sans-serif";g.fillStyle="#2b362e";g.fillText(o[0],M+3*66+22,y+37);y+=68});
+        y+=18;return}
+      if(y>H-M-130)page();
       write(nazev(q),"700 26px 'Source Sans 3',sans-serif","#16211a",36,4);
       write(hodnota(q),"400 29px 'Source Sans 3',sans-serif","#2b362e",41,22)})});
   const pdf=new jspdf.jsPDF({unit:"mm",format:"a4"});
