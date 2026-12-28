@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dotazník k vizuální identitě | Skami Design</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="nav.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f1;color:#16211a;font:18px/1.5 'Source Sans 3',sans-serif;overflow-x:hidden}
+.hero{position:relative;overflow:hidden;background:linear-gradient(175deg,#1d2b22,#0e1510);color:#fff;padding:36px 18px 40px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%}
+.hero:before{width:460px;height:460px;right:-150px;top:-230px;background:radial-gradient(circle,#b85585aa,#b8558522 45%,transparent 70%)}
+.hero:after{width:260px;height:260px;left:-140px;bottom:-150px;border:1px solid #9fd4b040}
+.wr{position:relative;max-width:660px;margin:auto;z-index:1}
+h1{font:600 36px/1.1 'Playfair Display',serif;color:#d5f0de;margin:0 0 12px}
+em{color:#e58db9}
+.hero p{margin:0;max-width:52ch}
+main{max-width:660px;margin:auto;padding:0 18px 56px}
+.prog{position:sticky;top:68px;z-index:20;background:#f6f5f1;padding:14px 0 10px}
+.prog small{display:block;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.bar{height:5px;background:#dfe5df}.bar i{display:block;height:100%;background:#b85585;transition:width .35s}
+h2{font:600 30px/1.2 'Playfair Display',serif;margin:26px 0 4px}
+h2 em,h1 em{font-weight:500}h2 em{color:#b85585}
+.lead{margin:0 0 8px;color:#2b362e}
+.q{margin-top:28px}
+.q>b{display:block;margin-bottom:4px}
+.q>span{display:block;font-size:15px;color:#566357;margin-bottom:8px}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #c9d6cc;padding:12px;margin-top:4px}
+textarea{min-height:104px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #b85585;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{font:inherit;font-size:17px;color:#16211a;background:#fff;border:1px solid #c9d6cc;padding:9px 15px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips button[aria-pressed=true]{background:#b85585;border-color:#b85585;color:#fff}
+.sw{width:54px;height:16px;display:flex;border:1px solid #0002}.sw u{flex:1}
+.scale{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 10px;align-items:center;margin-top:16px}
+.scale label:last-of-type{text-align:right}
+.scale div{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale div button{height:40px;background:#fff;border:1px solid #c9d6cc;cursor:pointer;display:grid;place-items:center}
+.scale div button:after{content:"";width:10px;height:10px;border-radius:50%;background:#c9d6cc}
+.scale div button[aria-pressed=true]{background:#b85585;border-color:#b85585}
+.scale div button[aria-pressed=true]:after{background:#fff;width:14px;height:14px}
+.scale label{font-weight:600;font-size:17px}.scale label+label{grid-column:3}
+.nav{display:flex;gap:10px;margin-top:40px}
+.btn{flex:1;font:600 18px 'Source Sans 3',sans-serif;padding:16px;border:1px solid #16211a;background:#16211a;color:#fff;cursor:pointer}
+.btn.o{background:transparent;color:#16211a;flex:0 0 120px}
+.btn.m{background:#b85585;border-color:#b85585;box-shadow:0 0 24px #b8558555}
+.btn:disabled{opacity:.5}
+.sum{background:#fff;border:1px solid #c9d6cc;padding:4px 20px 20px;margin-top:22px}
+.sum h3{font:italic 500 21px 'Playfair Display',serif;color:#b85585;margin:22px 0 4px}
+.sum p{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.sum p b{display:block;font-size:15px}
+.note{font-size:15px;color:#566357}
+.err{color:#9c2f64;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="sk-h"><div class="sk-w"><a href="index.html"><img src="logo.png" alt="SKAMI Design"></a></div></div>
+<div class="hero"><div class="wr"><h1>Tvoje nová <em>vizuální identita</em></h1><p>Než začnu navrhovat, potřebuju poznat tebe i tvoji značku. Zabere to asi 15 minut. Piš po svém, nic tu není špatně, a když něco nevíš, klidně to přeskoč.</p></div></div>
+<main>
+<div class="prog"><small id="step"></small><div class="bar"><i id="bar"></i></div></div>
+<div id="f"></div>
+<p class="err" id="err" role="alert"></p>
+<div class="nav"><button type="button" class="btn o" id="prev">Zpět</button><button type="button" class="btn" id="next">Pokračovat</button></div>
+<div class="nav" id="send" hidden><button type="button" class="btn m" id="save">Stáhnout PDF</button><button type="button" class="btn" id="share" hidden>Sdílet PDF</button></div>
+<p class="note" id="s">Odpovědi se ukládají jen v tomhle prohlížeči a nikam se samy neodesílají. Můžeš se k nim později vrátit.</p>
+</main>
+<script src="js/jspdf.umd.min.js"></script>
+<script>
+/* Otázky: t text, a dlouhý text, c výběr (max = kolik možností), s škála */
+const KROKY=[
+ {n:["Nejdřív","o tobě"],l:"Ať vím, s kým mluvím.",q:[
+  {k:"jmeno",t:"t",o:"Jak se jmenuješ?",povinne:1},
+  {k:"znacka",t:"t",o:"Jak se jmenuje tvoje značka?",h:"Jestli název ještě nemáš, napiš to."},
+  {k:"odkazy",t:"t",o:"Instagram, web nebo e-shop",h:"Stačí jméno profilu nebo odkaz."},
+  {k:"tvorba",t:"a",o:"Co tvoříš nebo nabízíš?"},
+  {k:"proc",t:"a",o:"Jak to celé začalo a proč to děláš?"}]},
+ {n:["Pro koho","tvoříš"],l:"Vizuál má mluvit hlavně k tvé zákaznici.",q:[
+  {k:"zakaznice",t:"a",o:"Kdo u tebe nakupuje nebo kdo by měl?"},
+  {k:"odlisnost",t:"a",o:"Kvůli čemu si zákaznice vybere právě tebe?"},
+  {k:"pocit",t:"c",max:3,o:"Jaký pocit má tvoje značka vyvolat?",h:"Vyber nejvýš 3.",v:["klid","radost","útulnost","elegance","hravost","důvěra","nostalgie","energie","blízkost k přírodě","výjimečnost","ženskost","odvaha"]},
+  {k:"pocit2",t:"t",o:"Chybí ti tam nějaké slovo?"}]},
+ {n:["Jak to má","vypadat"],l:"U každé dvojice klikni tam, kam tě to táhne. Uprostřed znamená něco mezi.",q:[
+  {k:"s1",t:"s",a:"Jemná",b:"Výrazná"},{k:"s2",t:"s",a:"Hravá",b:"Vážná"},{k:"s3",t:"s",a:"Přírodní",b:"Moderní"},{k:"s4",t:"s",a:"Zdobná",b:"Minimalistická"},{k:"s5",t:"s",a:"Tradiční",b:"Současná"},
+  {k:"barvy",t:"c",o:"Které barevné nálady se ti líbí?",h:"Můžeš vybrat víc.",v:[
+   ["Zemité","#8a5a3c","#c08a5d","#e6cfae"],["Lesní","#2f4a38","#6f8f6a","#cfdcc4"],["Pudrové","#c98ba0","#e5bfc6","#f6e7e4"],["Pastelové","#b7d8d0","#f3d9a4","#d9c6e8"],["Syté a veselé","#e0533d","#f2b21d","#1f8a8a"],["Neutrální","#3a3835","#b9b2a6","#efebe4"],["Tmavé a hluboké","#1d2440","#5a1f38","#20423f"],["Mořské","#1f4e6b","#5b9bb0","#cfe6e8"]]},
+  {k:"barvyano",t:"t",o:"Máš barvu, která tam musí být?"},
+  {k:"barvyne",t:"t",o:"Které barvy rozhodně nechceš?"},
+  {k:"pismo",t:"c",o:"Jaké písmo je ti blízké?",v:["klasické s patkami","čisté bez patek","psací a ručně psané","zaoblené a hravé","nevím, nechám na tobě"]}]},
+ {n:["Inspirace a","co nechceš"],l:"Tohle mi řekne často nejvíc.",q:[
+  {k:"libi",t:"a",o:"Které značky se ti vizuálně líbí a čím?",h:"Vlož odkazy nebo názvy profilů. Nemusí být z tvého oboru. Obrázky a moodboard mi pošli zvlášť spolu s PDF."},
+  {k:"nechci",t:"a",o:"Jak tvoje značka rozhodně vypadat nemá?"},
+  {k:"symbol",t:"a",o:"Je nějaký motiv nebo symbol, který k tobě patří?",h:"Zvíře, rostlina, tvar, technika, příběh za názvem…"}]},
+ {n:["Co už máš a","kde to použiješ"],l:"Ať vím, z čeho vycházet a co připravit.",q:[
+  {k:"mam",t:"c",o:"Co už dnes máš?",v:["logo","barvy","písma","grafiku v Canvě","vlastní fotky","tiskoviny","zatím nic"]},
+  {k:"mamkomentar",t:"a",o:"Co z toho chceš zachovat a co tě na tom trápí?"},
+  {k:"pouziti",t:"c",o:"Kde bude značka nejvíc vidět?",v:["Instagram","web","e-shop","vizitky","etikety a visačky","obaly a balení","děkovné karty","stánek na trzích","cedule nebo polep"]},
+  {k:"pouziti2",t:"t",o:"Ještě někde jinde?"}]},
+ {n:["Na závěr","domluva"],l:"Poslední krok.",q:[
+  {k:"balicek",t:"c",max:1,o:"Který balíček tě zajímá?",v:["Základ, 4 900 Kč (vizuální směr a logo)","Značka, 6 900 Kč (plus tiskoviny)","Kompletní, 10 900 Kč (i sítě a šablony)","ještě nevím, poraď mi"]},
+  {k:"termin",t:"t",o:"Do kdy bys chtěla mít hotovo?",h:"Třeba před trhy nebo spuštěním e-shopu."},
+  {k:"dodat",t:"a",o:"Chceš ještě něco dodat?"}]}
+];
+const KEY="dotaznik-identita", $=i=>document.getElementById(i);
+let A={}; try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let cur=0;
+const uloz=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
+
+const hodnota=q=>{
+  const v=A[q.k];
+  if(q.t==="s")return v?[`určitě ${q.a.toLowerCase()}`,`spíš ${q.a.toLowerCase()}`,"něco mezi",`spíš ${q.b.toLowerCase()}`,`určitě ${q.b.toLowerCase()}`][v-1]:"";
+  return Array.isArray(v)?v.join(", "):(v||"").trim();
+};
+const nazev=q=>q.t==="s"?`${q.a} × ${q.b}`:q.o;
+
+function otazka(q){
+  if(q.t==="s"){
+    const w=el("div","scale");w.setAttribute("role","group");w.setAttribute("aria-label",nazev(q));
+    w.append(el("label","",q.a),el("label","",q.b));
+    const d=el("div");
+    [1,2,3,4,5].forEach(i=>{const b=el("button");b.type="button";b.setAttribute("aria-label",`${i} z 5, ${q.a} až ${q.b}`);b.setAttribute("aria-pressed",A[q.k]===i);
+      b.onclick=()=>{A[q.k]=A[q.k]===i?0:i;[...d.children].forEach((x,n)=>x.setAttribute("aria-pressed",A[q.k]===n+1));uloz()};d.append(b)});
+    w.append(d);return w;
+  }
+  const w=el("div","q"), t=el("b","",q.o);w.append(t);
+  if(q.h)w.append(el("span","",q.h));
+  if(q.t==="c"){
+    const c=el("div","chips");c.setAttribute("role","group");c.setAttribute("aria-label",q.o);
+    const paint=()=>[...c.children].forEach(b=>b.setAttribute("aria-pressed",(A[q.k]||[]).includes(b.dataset.v)));
+    q.v.forEach(o=>{const arr=Array.isArray(o),val=arr?o[0]:o,b=el("button");b.type="button";b.dataset.v=val;
+      if(arr){const s=el("i","sw");o.slice(1).forEach(col=>{const u=el("u");u.style.background=col;s.append(u)});b.append(s)}
+      b.append(val);
+      b.onclick=()=>{let s=A[q.k]||[];
+        if(s.includes(val))s=s.filter(x=>x!==val);else if(q.max===1)s=[val];else if(!q.max||s.length<q.max)s=[...s,val];
+        A[q.k]=s;paint();uloz()};
+      c.append(b)});
+    paint();w.append(c);return w;
+  }
+  const x=el(q.t==="a"?"textarea":"input");if(q.t==="t")x.type="text";
+  x.id=q.k;x.value=A[q.k]||"";x.setAttribute("aria-label",q.o);x.oninput=()=>{A[q.k]=x.value;uloz()};w.append(x);return w;
+}
+
+function ukaz(n,posun){
+  cur=n;const f=$("f");f.textContent="";$("err").textContent="";
+  const konec=n===KROKY.length;
+  $("step").textContent=konec?"Hotovo, zbývá odeslat":`Krok ${n+1} z ${KROKY.length}`;
+  $("bar").style.width=(konec?100:(n+1)/(KROKY.length+1)*100)+"%";
+  const h=el("h2"),[a,b]=konec?["Tady jsou","tvoje odpovědi"]:KROKY[n].n;
+  h.append(a+" ",el("em","",b));f.append(h);
+  f.append(el("p","lead",konec?"Zkontroluj je, stáhni PDF a pošli mi ho do zpráv na Instagramu (@skalkova.michaela) nebo na ska-mi@seznam.cz. Bez toho se ke mně nedostane.":KROKY[n].l));
+  if(konec){
+    const s=el("div","sum");
+    KROKY.forEach(k=>{const r=k.q.filter(hodnota);if(!r.length)return;s.append(el("h3","",k.n.join(" ")));
+      r.forEach(q=>{const p=el("p");p.append(el("b","",nazev(q)),hodnota(q));s.append(p)})});
+    f.append(s);
+  }else KROKY[n].q.forEach(q=>f.append(otazka(q)));
+  $("prev").hidden=!n;$("next").hidden=konec;$("send").hidden=!konec;
+  $("next").textContent=n===KROKY.length-1?"Zkontrolovat odpovědi":"Pokračovat";
+  if(posun)window.scrollTo({top:document.querySelector(".hero").offsetTop+document.querySelector(".hero").offsetHeight-68,behavior:"smooth"});
+}
+$("prev").onclick=()=>ukaz(cur-1,1);
+$("next").onclick=()=>{
+  const q=KROKY[cur].q.find(q=>q.povinne&&!hodnota(q));
+  if(q){$("err").textContent="Ještě mi prosím napiš své jméno.";$(q.k).focus();return}
+  ukaz(cur+1,1);
+};
+
+async function udelejPDF(){
+  try{await Promise.all(["600 40px 'Playfair Display'","italic 500 30px 'Playfair Display'","400 22px 'Source Sans 3'","700 22px 'Source Sans 3'"].map(f=>document.fonts.load(f,"ěščřžů")))}catch(e){}
+  const W=1240,H=1754,M=110,pages=[];let c,g,y;
+  const page=()=>{c=document.createElement("canvas");c.width=W;c.height=H;g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#b85585";g.fillRect(0,0,W,22);pages.push(c);y=M};
+  const lines=(text,font,max)=>{g.font=font;const out=[];
+    String(text).split("\n").forEach(p=>{let line="";p.split(" ").forEach(w=>{
+      const t=line?line+" "+w:w;if(g.measureText(t).width<=max){line=t;return}
+      if(line)out.push(line);line="";
+      for(const ch of w){if(g.measureText(line+ch).width>max){out.push(line);line=""}line+=ch}});out.push(line)});
+    return out};
+  const write=(text,font,color,lh,gap)=>{lines(text,font,W-2*M).forEach(s=>{if(y+lh>H-M)page();g.font=font;g.fillStyle=color;g.fillText(s,M,y+lh*.75);y+=lh});y+=gap};
+  page();
+  write("Vizuální identita","600 62px 'Playfair Display',serif","#16211a",80,0);
+  write(hodnota({k:"znacka"})||hodnota({k:"jmeno"}),"italic 500 40px 'Playfair Display',serif","#b85585",54,6);
+  write(`Dotazník Skami Design · ${hodnota({k:"jmeno"})} · ${new Date().toLocaleDateString("cs-CZ")}`,"400 25px 'Source Sans 3',sans-serif","#566357",36,24);
+  KROKY.forEach(k=>{const r=k.q.filter(hodnota);if(!r.length)return;
+    if(y>H-M-240)page();y+=18;write(k.n.join(" "),"italic 500 38px 'Playfair Display',serif","#b85585",52,12);
+    r.forEach(q=>{if(y>H-M-130)page();
+      write(nazev(q),"700 26px 'Source Sans 3',sans-serif","#16211a",36,4);
+      write(hodnota(q),"400 29px 'Source Sans 3',sans-serif","#2b362e",41,22)})});
+  const pdf=new jspdf.jsPDF({unit:"mm",format:"a4"});
+  pages.forEach((p,i)=>{if(i)pdf.addPage();pdf.addImage(p.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297)});
+  const jm=(hodnota({k:"znacka"})||hodnota({k:"jmeno"})).replace(/[^\p{L}\p{N} _-]/gu,"").trim();
+  return {pdf,name:`dotaznik identita${jm?" "+jm:""}.pdf`};
+}
+const spatne=()=>$("s").textContent="PDF se nepodařilo vytvořit. Otevři stránku v Chrome nebo Safari (ne v prohlížeči uvnitř Instagramu), nebo mi pošli snímky obrazovky s odpověďmi.";
+$("save").onclick=async()=>{$("save").disabled=true;
+  try{const {pdf,name}=await udelejPDF();pdf.save(name);$("s").textContent="PDF najdeš ve stažených souborech. Teď mi ho prosím pošli."}catch(e){spatne()}
+  $("save").disabled=false};
+/* Na mobilu jde PDF rovnou poslat přes sdílení */
+if(navigator.canShare&&navigator.canShare({files:[new File([""],"a.pdf",{type:"application/pdf"})]})){
+  $("share").hidden=false;
+  $("share").onclick=async()=>{$("share").disabled=true;
+    try{const {pdf,name}=await udelejPDF();await navigator.share({files:[new File([pdf.output("blob")],name,{type:"application/pdf"})]})}
+    catch(e){if(e.name==="NotAllowedError")$("s").textContent="Sdílení se nespustilo. Zkus tlačítko ještě jednou, nebo PDF stáhni.";else if(e.name!=="AbortError")spatne()}
+    $("share").disabled=false};
+}
+ukaz(0);
+</script>
+<div class="sk-f"><div class="sk-w"><span>© 2026 SKAMI Design · Ing. Michaela Skalková · IČO 24108073</span><span><a href="mailto:ska-mi@seznam.cz">ska-mi@seznam.cz</a> · <a href="gdpr.html">GDPR</a></span></div></div>
+</body>
+</html>
