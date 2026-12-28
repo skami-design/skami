@@ -48,6 +48,9 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px soli
 .btn.o{background:transparent;color:#16211a;flex:0 0 120px}
 .btn.m{background:#b85585;border-color:#b85585;box-shadow:0 0 24px #b8558555}
 .btn:disabled{opacity:.5}
+.chips button{text-align:left}
+.tip{margin-top:22px;padding:18px 20px;background:#d5f0de;border-left:5px solid #b85585}
+.tip b{font:italic 500 21px 'Playfair Display',serif;color:#8f3763}.tip p{margin:6px 0 0}
 .sum{background:#fff;border:1px solid #c9d6cc;padding:4px 20px 20px;margin-top:22px}
 .sum h3{font:italic 500 21px 'Playfair Display',serif;color:#b85585;margin:22px 0 4px}
 .sum p{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.sum p b{display:block;font-size:15px}
@@ -70,6 +73,27 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px soli
 <script src="js/jspdf.umd.min.js"></script>
 <script>
 /* Otázky: t text, a dlouhý text, c výběr (max = kolik možností), s škála */
+/* Ceny podle sluzba-identita.html. Balíček = [název, cena, čísla částí] */
+const CASTI=[
+ ["Vizuální směr: moodboard, barvy a písma (1 490 Kč)",1490],
+ ["Logo a symbolika: sada pro web i tisk (3 900 Kč)",3900],
+ ["Tiskoviny: vizitka, děkovná karta, etiketa (1 990 Kč)",1990],
+ ["Revize a vizuální úklid sítí: bio, výběry, vzhled profilu (990 Kč)",990],
+ ["Šablony na Instagram: 9 šablon v Canvě (3 100 Kč)",3100]];
+const BALICKY=[["Základ",4900,[0,1]],["Značka",6900,[0,1,2]],["Kompletní",10900,[0,1,2,3,4]]];
+const kc=n=>n.toLocaleString("cs-CZ")+" Kč";
+/* Nejlevnější cesta k vybraným částem: jednotlivě, nebo balíček + zbytek */
+function navrh(){
+  const sel=CASTI.map((c,i)=>(A.casti||[]).includes(c[0])?i:-1).filter(i=>i>=0);
+  if(!sel.length)return "";
+  const soucet=a=>a.reduce((n,i)=>n+CASTI[i][1],0), plne=soucet(sel);
+  let best={cena:plne};
+  BALICKY.forEach(([jm,cena,obsah])=>{const zbytek=sel.filter(i=>!obsah.includes(i)),c=cena+soucet(zbytek);if(c<best.cena||(best.jm&&c<=best.cena+10))best={cena:c,jm,zbytek,obsah}});
+  if(!best.jm)return `Vybrané části jednotlivě, celkem ${kc(plne)}.`;
+  const navic=best.zbytek.map(i=>CASTI[i][0].split(":")[0]);
+  const zdarma=best.obsah.filter(i=>!sel.includes(i)).map(i=>CASTI[i][0].split(":")[0]);
+  return `Navrhuju ti balíček ${best.jm}${navic.length?" a k němu: "+navic.join(", "):""}. Celkem ${kc(best.cena)}, ušetříš ${kc(plne-best.cena)}.`+(zdarma.length?` V balíčku máš navíc: ${zdarma.join(", ")}.`:"");
+}
 const KROKY=[
  {n:["Nejdřív","o tobě"],l:"Ať vím, s kým mluvím.",q:[
   {k:"jmeno",t:"t",o:"Jak se jmenuješ?",povinne:1},
@@ -99,7 +123,8 @@ const KROKY=[
   {k:"pouziti",t:"c",o:"Kde bude značka nejvíc vidět?",v:["Instagram","web","e-shop","vizitky","etikety a visačky","obaly a balení","děkovné karty","stánek na trzích","cedule nebo polep"]},
   {k:"pouziti2",t:"t",o:"Ještě někde jinde?"}]},
  {n:["Na závěr","domluva"],l:"Poslední krok.",q:[
-  {k:"balicek",t:"c",max:1,o:"Který balíček tě zajímá?",v:["Základ, 4 900 Kč (vizuální směr a logo)","Značka, 6 900 Kč (plus tiskoviny)","Kompletní, 10 900 Kč (i sítě a šablony)","ještě nevím, poraď mi"]},
+  {k:"casti",t:"c",sep:"\n",o:"Co všechno chceš?",h:"Zaklikej jednotlivé části a já ti rovnou ukážu, co se nejvíc vyplatí. Když nevíš, nech to prázdné a poradím ti.",v:CASTI.map(c=>c[0])},
+  {k:"navrh",t:"b",o:"Můj návrh pro tebe"},
   {k:"termin",t:"t",o:"Do kdy bys chtěla mít hotovo?",h:"Třeba před trhy nebo spuštěním e-shopu."},
   {k:"dodat",t:"a",o:"Chceš ještě něco dodat?"}]}
 ];
@@ -110,13 +135,18 @@ const uloz=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
 const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
 
 const hodnota=q=>{
+  if(q.t==="b")return navrh();
   const v=A[q.k];
   if(q.t==="s")return v?[`určitě ${q.a.toLowerCase()}`,`spíš ${q.a.toLowerCase()}`,"něco mezi",`spíš ${q.b.toLowerCase()}`,`určitě ${q.b.toLowerCase()}`][v-1]:"";
-  return Array.isArray(v)?v.join(", "):(v||"").trim();
+  return Array.isArray(v)?v.join(q.sep||", "):(v||"").trim();
 };
 const nazev=q=>q.t==="s"?`${q.a} × ${q.b}`:q.o;
 
 function otazka(q){
+  if(q.t==="b"){
+    const w=el("div","tip");w.id="tip";w.setAttribute("aria-live","polite");
+    w.append(el("b","",q.o),el("p","",navrh()||"Zaklikej, co chceš, a návrh se ukáže tady."));return w;
+  }
   if(q.t==="s"){
     const w=el("div","scale");w.setAttribute("role","group");w.setAttribute("aria-label",nazev(q));
     w.append(el("label","",q.a),el("label","",q.b));
@@ -135,7 +165,7 @@ function otazka(q){
       b.append(val);
       b.onclick=()=>{let s=A[q.k]||[];
         if(s.includes(val))s=s.filter(x=>x!==val);else if(q.max===1)s=[val];else if(!q.max||s.length<q.max)s=[...s,val];
-        A[q.k]=s;paint();uloz()};
+        A[q.k]=s;paint();uloz();const tip=$("tip");if(tip&&q.k==="casti")tip.lastChild.textContent=navrh()||"Zaklikej, co chceš, a návrh se ukáže tady."};
       c.append(b)});
     paint();w.append(c);return w;
   }
