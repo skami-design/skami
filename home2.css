@@ -225,3 +225,4 @@
 @media(max-width:640px){.pc p{min-height:0}.vis{height:300px!important}}
 @media(min-width:641px){.pc h3{min-height:2.08em}}
 .pc .pp{margin-top:auto!important}
+.guide-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px!important;text-align:center}.guide-cta .btn{font-size:18px;padding:16px 28px;box-shadow:0 0 26px #b8558555}
